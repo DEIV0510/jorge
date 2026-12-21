@@ -1,0 +1,26 @@
+---
+// Logo de la web anterior («Jorge Camilo Gnecco — Organización Morano»), en claro y
+// con fondo transparente (npm run logo). El tamaño lo decide la clase de CSS.
+import { LOGO } from '../lib/site.ts';
+
+interface Props {
+  class?: string;
+  alt?: string;
+  priority?: boolean;
+}
+const { class: cls, alt = LOGO.alt, priority = false } = Astro.props;
+---
+
+<picture class={cls}>
+  <source type="image/webp" srcset="/brand/jcg-logo-claro-480.webp 480w, /brand/jcg-logo-claro-960.webp 916w" sizes="(min-width: 900px) 320px, 240px" />
+  <img
+    src="/brand/jcg-logo-claro-480.png"
+    srcset="/brand/jcg-logo-claro-480.png 480w, /brand/jcg-logo-claro-960.png 916w"
+    sizes="(min-width: 900px) 320px, 240px"
+    width={LOGO.w}
+    height={LOGO.h}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</picture>

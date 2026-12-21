@@ -83,17 +83,22 @@ export const HERO = {
     es: 'Creo en la capacidad de transformar oportunidades en empresas, conectar la producción colombiana con mercados internacionales y desarrollar negocios que generen valor económico y social. Mi trayectoria reúne emprendimiento, diversificación, dirección empresarial e integración industrial, con una visión de crecimiento que conecta Colombia, Europa y Estados Unidos.',
     en: 'I believe in the ability to turn opportunities into companies, to connect Colombian production with international markets and to build businesses that create economic and social value. My career brings together entrepreneurship, diversification, corporate leadership and industrial integration, with a vision of growth that links Colombia, Europe and the United States.',
   },
+  /** Versión corta para la portada (una línea). */
+  lede: {
+    es: 'Agroindustria, inversión y comercio internacional entre Colombia, Europa y Estados Unidos.',
+    en: 'Agribusiness, investment and international trade across Colombia, Europe and the United States.',
+  },
   ctaTrayectoria: { es: 'Conoce mi trayectoria', en: 'Explore my career' },
   ctaEmpresas: { es: 'Explora mis empresas', en: 'Discover my companies' },
   ctaPrensa: { es: 'Prensa y entrevistas', en: 'Press and interviews' },
 };
 
 /** Cifras de la portada: todas salen del brief (no hay facturación ni datos reservados). */
-export const CIFRAS: { valor: string; texto: L }[] = [
-  { valor: '1988', texto: { es: 'Origen de la historia empresarial de Morano Gruppo', en: 'Beginning of Morano Gruppo’s business history' } },
-  { valor: '2009', texto: { es: 'Inicio de su liderazgo ejecutivo en el grupo', en: 'Start of his executive leadership in the group' } },
-  { valor: '3', texto: { es: 'Países con presencia comercial: Colombia, España y Estados Unidos', en: 'Countries with a commercial presence: Colombia, Spain and the United States' } },
-  { valor: '5', texto: { es: 'Eslabones de la cadena de la palma: producción, extracción, refinación, envasado y comercialización', en: 'Links in the palm value chain: production, extraction, refining, packaging and marketing' } },
+export const CIFRAS: { valor: string; texto: L; corto: L }[] = [
+  { valor: '1988', texto: { es: 'Origen de la historia empresarial de Morano Gruppo', en: 'Beginning of Morano Gruppo’s business history' }, corto: { es: 'Origen de Morano Gruppo', en: 'Origins of Morano Gruppo' } },
+  { valor: '2009', texto: { es: 'Inicio de su liderazgo ejecutivo en el grupo', en: 'Start of his executive leadership in the group' }, corto: { es: 'Inicio de su liderazgo ejecutivo', en: 'Start of his executive leadership' } },
+  { valor: '3', texto: { es: 'Países con presencia comercial: Colombia, España y Estados Unidos', en: 'Countries with a commercial presence: Colombia, Spain and the United States' }, corto: { es: 'Países con presencia comercial', en: 'Countries with a commercial presence' } },
+  { valor: '5', texto: { es: 'Eslabones de la cadena de la palma: producción, extracción, refinación, envasado y comercialización', en: 'Links in the palm value chain: production, extraction, refining, packaging and marketing' }, corto: { es: 'Eslabones de la cadena de la palma', en: 'Links in the palm value chain' } },
 ];
 
 export const BIO = {

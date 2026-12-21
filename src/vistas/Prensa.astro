@@ -22,6 +22,7 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
 
 <Base lang={lang} title={META.prensa.title[lang]} description={META.prensa.description[lang]} alternas={RUTAS.prensa} migas={[{ nombre: ROTULO.prensa[lang], url: ruta(lang, 'prensa') }]}>
   <PageHead
+    foto="oleo-planta"
     lang={lang}
     migas={[{ nombre: ROTULO.prensa[lang] }]}
     eyebrow={es ? 'Prensa y reconocimientos' : 'Press and recognitions'}
@@ -44,7 +45,7 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
       <div class="section__head">
         <div>
           <p class="eyebrow">{es ? 'Publicaciones' : 'Articles'}</p>
-          <h2 id="pub-titulo" class="t-xl">{es ? 'En los medios.' : 'In the media.'}</h2>
+          <h2 id="pub-titulo" class="t-xl">{es ? 'En los medios' : 'In the media'}</h2>
         </div>
       </div>
       <div class="filters" role="group" aria-label={es ? 'Filtrar por tema' : 'Filter by topic'} data-filters hidden>
@@ -63,7 +64,7 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
       <div class="section__head">
         <div>
           <p class="eyebrow">{es ? 'Apariciones' : 'Appearances'}</p>
-          <h2 id="rtv-titulo" class="t-xl">{es ? 'Radio y televisión.' : 'Radio and television.'}</h2>
+          <h2 id="rtv-titulo" class="t-xl">{es ? 'Radio y televisión' : 'Radio and television'}</h2>
         </div>
       </div>
       <div class="press-grid press-grid--two">
@@ -78,7 +79,7 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
         <div class="section__head">
           <div>
             <p class="eyebrow">{es ? 'Reconocimientos' : 'Recognitions'}</p>
-            <h2 id="rec-titulo" class="t-xl">{es ? 'Distinciones 2016–2017.' : 'Distinctions 2016–2017.'}</h2>
+            <h2 id="rec-titulo" class="t-xl">{es ? 'Distinciones 2016–2017' : 'Distinctions 2016–2017'}</h2>
           </div>
         </div>
         <ol class="awards__list" role="list">

@@ -39,7 +39,7 @@ document.addEventListener('click', (e) => {
 menu?.addEventListener('close', () => html.classList.remove('menu-open'));
 
 /* ── Entradas al hacer scroll ── */
-const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+const reveals = document.querySelectorAll<HTMLElement>('.reveal, .img-reveal:not(.reveal .img-reveal)');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries) => {

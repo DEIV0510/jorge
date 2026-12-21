@@ -75,3 +75,9 @@ export const fecha = (iso: string, lang: Lang, corta = false) => {
     : { month: 'long', year: 'numeric', timeZone: 'UTC' };
   return new Intl.DateTimeFormat(lang === 'es' ? 'es-CO' : 'en-US', opts).format(dt).replace(/\.$/, '');
 };
+
+/** Títulos sin punto final (una sola frase). Si hay dos frases, se deja como está. */
+export const sinPunto = (t: string) => (/^[^.]*\.$/.test(t) ? t.slice(0, -1) : t);
+
+/** Logo «Jorge Camilo Gnecco — Organización Morano» en claro, para fondos azul noche. */
+export const LOGO = { w: 916, h: 291, alt: 'Jorge Camilo Gnecco — Organización Morano' };

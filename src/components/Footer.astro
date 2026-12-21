@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { EMPRESAS } from '../data/contenido.ts';
 import { NAV, ROTULO, SITE, UI, ruta, type Lang } from '../lib/site.ts';
 
@@ -14,7 +15,7 @@ const anio = 2026;
   <div class="wrap">
     <div class="site-footer__top">
       <div class="site-footer__id">
-        <p class="site-footer__name">{SITE.nombre}</p>
+        <p class="site-footer__name"><Logo class="site-footer__logo" alt={SITE.nombre} /></p>
         <p class="site-footer__role">{SITE.cargo[lang]}</p>
         <p class="site-footer__motto">
           {lang === 'es' ? 'Construyendo empresas. Conectando mercados.' : 'Building companies. Connecting markets.'}

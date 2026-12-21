@@ -1,25 +1,33 @@
 ---
-// Encabezado de las páginas interiores: migas, título y entrada, sobre azul noche.
-import { ROTULO, ruta, type Lang } from '../lib/site.ts';
+// Encabezado de las páginas interiores: migas, título y entrada sobre azul noche.
+// Con «foto», la imagen ocupa el lado derecho hasta el borde de la pantalla
+// (en el celular, una franja debajo del texto).
+import Picture from './Picture.astro';
+import images from '../data/images.json';
+import { ROTULO, ruta, sinPunto, type Lang } from '../lib/site.ts';
 interface Props {
   lang: Lang;
   migas: { nombre: string; url?: string }[];
   eyebrow?: string;
   titulo: string;
   lead?: string;
+  foto?: keyof typeof images;
 }
-const { lang, migas, eyebrow, titulo, lead } = Astro.props;
+const { lang, migas, eyebrow, titulo, lead, foto } = Astro.props;
 ---
 
-<header class="page-head">
+<header class:list={['page-head', { 'page-head--foto': foto }]}>
   <div class="wrap">
-    <ol class="crumbs" role="list">
-      <li><a href={ruta(lang)}>{ROTULO.inicio[lang]}</a></li>
-      {migas.map((m, i) => (i === migas.length - 1 || !m.url ? <li aria-current="page">{m.nombre}</li> : <li><a href={m.url}>{m.nombre}</a></li>))}
-    </ol>
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1 class="t-display">{titulo}</h1>
-    {lead && <p class="lead page-head__lead">{lead}</p>}
-    <slot />
+    <div class="page-head__text">
+      <ol class="crumbs" role="list">
+        <li><a href={ruta(lang)}>{ROTULO.inicio[lang]}</a></li>
+        {migas.map((m, i) => (i === migas.length - 1 || !m.url ? <li aria-current="page">{m.nombre}</li> : <li><a href={m.url}>{m.nombre}</a></li>))}
+      </ol>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="t-display">{sinPunto(titulo)}</h1>
+      {lead && <p class="lead page-head__lead">{lead}</p>}
+      <slot />
+    </div>
   </div>
+  {foto && <Picture name={foto} alt="" sizes="(min-width: 960px) 1280px, 100vw" class="page-head__img" priority />}
 </header>

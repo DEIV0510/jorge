@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import CtaContacto from '../components/CtaContacto.astro';
-import { BIO, EXPERIENCIA, FILOSOFIA, META } from '../data/contenido.ts';
+import { BIO, HERO, EXPERIENCIA, FILOSOFIA, META } from '../data/contenido.ts';
 import { ROTULO, RUTAS, SITE, ruta, type Lang } from '../lib/site.ts';
 
 interface Props {
@@ -16,7 +16,7 @@ const url = ruta(lang, 'sobre');
 ---
 
 <Base lang={lang} title={META.sobre.title[lang]} description={META.sobre.description[lang]} alternas={RUTAS.sobre} migas={[{ nombre: ROTULO.sobre[lang], url }]} ogType="profile">
-  <PageHead lang={lang} migas={[{ nombre: ROTULO.sobre[lang] }]} eyebrow={ROTULO.sobre[lang]} titulo={SITE.nombre} lead={BIO.corta[lang]} />
+  <PageHead foto="planta-exterior" lang={lang} migas={[{ nombre: ROTULO.sobre[lang] }]} eyebrow={ROTULO.sobre[lang]} titulo={SITE.nombre} lead={HERO.lede[lang]} />
 
   <section class="section" aria-labelledby="bio-titulo">
     <div class="wrap bio">
@@ -53,7 +53,7 @@ const url = ruta(lang, 'sobre');
       <div class="section__head reveal">
         <div>
           <p class="eyebrow">{es ? 'Experiencia directiva' : 'Executive experience'}</p>
-          <h2 id="experiencia-titulo" class="t-xl">{es ? 'Dirección, inversión e integración.' : 'Leadership, investment and integration.'}</h2>
+          <h2 id="experiencia-titulo" class="t-xl">{es ? 'Dirección, inversión e integración' : 'Leadership, investment and integration'}</h2>
         </div>
       </div>
       <ol class="exp-list" role="list">

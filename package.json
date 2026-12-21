@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "images": "node scripts/build-images.mjs",
-    "wp": "astro build && node scripts/wordpress/build-plugin.mjs"
+    "wp": "astro build && node scripts/wordpress/build-plugin.mjs",
+    "logo": "node scripts/build-logo.mjs"
   },
   "dependencies": {
     "astro": "^7.4.5"

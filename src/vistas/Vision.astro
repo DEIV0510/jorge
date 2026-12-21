@@ -20,6 +20,7 @@ const enMedios = PRENSA.filter((p) => !p.formato && p.temas.some((t) => t === 's
 
 <Base lang={lang} title={META.vision.title[lang]} description={META.vision.description[lang]} alternas={RUTAS.vision} migas={[{ nombre: ROTULO.vision[lang], url: ruta(lang, 'vision') }]}>
   <PageHead
+    foto="racimo"
     lang={lang}
     migas={[{ nombre: ROTULO.vision[lang] }]}
     eyebrow={es ? 'Visión y pensamiento' : 'Vision and thinking'}
@@ -64,7 +65,7 @@ const enMedios = PRENSA.filter((p) => !p.formato && p.temas.some((t) => t === 's
       <div class="section__head reveal">
         <div>
           <p class="eyebrow">{es ? 'Temas' : 'Topics'}</p>
-          <h2 id="temas-titulo" class="t-xl">{es ? 'Sobre qué escribe y opina.' : 'What he writes and speaks about.'}</h2>
+          <h2 id="temas-titulo" class="t-xl">{es ? 'Sobre qué escribe y opina' : 'What he writes and speaks about'}</h2>
         </div>
       </div>
       <ul class="topics" role="list">
@@ -85,7 +86,7 @@ const enMedios = PRENSA.filter((p) => !p.formato && p.temas.some((t) => t === 's
       <div class="section__head reveal">
         <div>
           <p class="eyebrow">{es ? 'Sus ideas en los medios' : 'His views in the media'}</p>
-          <h2 id="medios-titulo" class="t-xl">{es ? 'Entrevistas recientes.' : 'Recent interviews.'}</h2>
+          <h2 id="medios-titulo" class="t-xl">{es ? 'Entrevistas recientes' : 'Recent interviews'}</h2>
         </div>
         <a class="link-arrow" href={ruta(lang, 'prensa')}>{es ? 'Toda la prensa' : 'All press'} <Icon name="arrow" /></a>
       </div>
