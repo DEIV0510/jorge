@@ -1,0 +1,19 @@
+---
+// Una sola página 404 para los dos idiomas (el servidor sirve siempre el mismo archivo).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base lang="es" title="Página no encontrada | Jorge Camilo Gnecco Espinosa" description="La página que busca no existe o cambió de dirección." alternas={{ es: '/', en: '/en/' }} noindex>
+  <section class="page-head e404">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1 class="t-display">Página no encontrada.</h1>
+      <p class="lead page-head__lead" lang="en">Page not found.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold" href="/">Ir al inicio <Icon name="arrow" /></a>
+        <a class="btn btn--line" href="/en/" lang="en" hreflang="en">Go to the English home page</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { CONTACTO } from '../data/contenido.ts';
+import { ruta, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="cta-band" aria-labelledby="cta-titulo">
+  <div class="wrap cta-band__inner reveal">
+    <h2 id="cta-titulo" class="t-xl">{CONTACTO.titulo[lang]}</h2>
+    <p>{CONTACTO.texto[lang]}</p>
+    <a class="btn btn--gold" href={ruta(lang, 'contacto')}>
+      {lang === 'es' ? 'Escribir un mensaje' : 'Write a message'}
+      <Icon name="arrow" />
+    </a>
+  </div>
+</section>

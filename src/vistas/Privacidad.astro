@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { META, PRIVACIDAD } from '../data/contenido.ts';
+import { ROTULO, RUTAS, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<Base lang={lang} title={META.privacidad.title[lang]} description={META.privacidad.description[lang]} alternas={RUTAS.privacidad} migas={[{ nombre: ROTULO.privacidad[lang], url: ruta(lang, 'privacidad') }]}>
+  <PageHead lang={lang} migas={[{ nombre: ROTULO.privacidad[lang] }]} titulo={es ? 'Política de privacidad' : 'Privacy policy'} lead={META.privacidad.description[lang]} />
+  <section class="section">
+    <div class="wrap legal">
+      {
+        PRIVACIDAD.map((s) => (
+          <section>
+            <h2 class="t-md">{s.titulo[lang]}</h2>
+            {s.texto.map((p) => <p>{p[lang]}</p>)}
+          </section>
+        ))
+      }
+      <p class="note">{es ? 'Última actualización: diciembre de 2026.' : 'Last updated: December 2026.'}</p>
+    </div>
+  </section>
+</Base>

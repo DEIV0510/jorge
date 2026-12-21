@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import PrensaCard from '../components/PrensaCard.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { META, RECONOCIMIENTOS } from '../data/contenido.ts';
+import { PRENSA, TEMAS, type Tema } from '../data/prensa.ts';
+import { ROTULO, RUTAS, UI, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const escritas = PRENSA.filter((p) => !p.formato);
+const radioTv = PRENSA.filter((p) => p.formato);
+// Solo los temas que tienen publicaciones escritas.
+const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => p.temas.includes(t)));
+---
+
+<Base lang={lang} title={META.prensa.title[lang]} description={META.prensa.description[lang]} alternas={RUTAS.prensa} migas={[{ nombre: ROTULO.prensa[lang], url: ruta(lang, 'prensa') }]}>
+  <PageHead
+    lang={lang}
+    migas={[{ nombre: ROTULO.prensa[lang] }]}
+    eyebrow={es ? 'Prensa y reconocimientos' : 'Press and recognitions'}
+    titulo={es ? 'Entrevistas, publicaciones y distinciones.' : 'Interviews, articles and distinctions.'}
+    lead={es
+      ? 'Publicaciones enlazadas a su fuente original, apariciones en radio y televisión, y reconocimientos diferenciados según quién los otorga y a quién.'
+      : 'Articles linked to their original source, radio and TV appearances, and recognitions identified by who granted them and to whom.'}
+  >
+    <nav class="jump" aria-label={es ? 'Secciones' : 'Sections'}>
+      <ul role="list">
+        <li><a href="#publicaciones">{es ? 'Publicaciones' : 'Articles'} <span>{String(escritas.length).padStart(2, '0')}</span></a></li>
+        <li><a href="#radio-y-television">{es ? 'Radio y televisión' : 'Radio and TV'} <span>{String(radioTv.length).padStart(2, '0')}</span></a></li>
+        <li><a href="#reconocimientos">{es ? 'Reconocimientos' : 'Recognitions'} <span>{String(RECONOCIMIENTOS.length).padStart(2, '0')}</span></a></li>
+      </ul>
+    </nav>
+  </PageHead>
+
+  <section class="section" id="publicaciones" aria-labelledby="pub-titulo">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">{es ? 'Publicaciones' : 'Articles'}</p>
+          <h2 id="pub-titulo" class="t-xl">{es ? 'En los medios.' : 'In the media.'}</h2>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label={es ? 'Filtrar por tema' : 'Filter by topic'} data-filters hidden>
+        <button type="button" aria-pressed="true" data-filter="">{es ? 'Todos' : 'All'}</button>
+        {temas.map((t) => <button type="button" aria-pressed="false" data-filter={t}>{TEMAS[t][lang]}</button>)}
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+      <div class="press-list" data-press-list>
+        {escritas.map((p) => <PrensaCard lang={lang} p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="radio-y-television" aria-labelledby="rtv-titulo">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">{es ? 'Apariciones' : 'Appearances'}</p>
+          <h2 id="rtv-titulo" class="t-xl">{es ? 'Radio y televisión.' : 'Radio and television.'}</h2>
+        </div>
+      </div>
+      <div class="press-grid press-grid--two">
+        {radioTv.map((p) => <PrensaCard lang={lang} p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reconocimientos" aria-labelledby="rec-titulo">
+    <div class="wrap awards">
+      <div>
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">{es ? 'Reconocimientos' : 'Recognitions'}</p>
+            <h2 id="rec-titulo" class="t-xl">{es ? 'Distinciones 2016–2017.' : 'Distinctions 2016–2017.'}</h2>
+          </div>
+        </div>
+        <ol class="awards__list" role="list">
+          {
+            RECONOCIMIENTOS.map((r) => (
+              <li class="award">
+                <p class="award__date">{r.fecha[lang]}</p>
+                <div>
+                  <p class="award__type">{r.tipo[lang]}</p>
+                  <h3 class="award__title">{r.titulo[lang]}</h3>
+                  <p class="award__by">{r.otorga[lang]}</p>
+                  {r.nota && <p class="award__note">{r.nota[lang]}</p>}
+                  {r.fuente && (
+                    <a class="link-arrow link-arrow--muted" href={r.fuente.url} rel="noopener" target="_blank">
+                      {UI.fuente[lang]}: {r.fuente.medio}
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <figure class="awards__img">
+        <Picture name="premio-2017" alt={es ? 'Entrega del premio The Arch of Europe a Morano Gruppo, Fráncfort, 2017' : 'The Arch of Europe award presented to Morano Gruppo, Frankfurt, 2017'} sizes="(min-width: 1000px) 520px, 100vw" />
+        <figcaption>{es ? 'The Arch of Europe, categoría Oro. Fráncfort, 2017.' : 'The Arch of Europe, Gold category. Frankfurt, 2017.'}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

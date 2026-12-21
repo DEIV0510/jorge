@@ -1,0 +1,163 @@
+{
+  "retrato": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "v": "c5ed5718"
+  },
+  "premio-2017": {
+    "width": 1600,
+    "height": 792,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "b24664e5"
+  },
+  "planta-tanques": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "v": "45a0fcb8"
+  },
+  "planta-exterior": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "710a1dac"
+  },
+  "cultivo-palma": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "6777f055"
+  },
+  "cosecha-racimo": {
+    "width": 1600,
+    "height": 2401,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "4202ced5"
+  },
+  "racimo": {
+    "width": 1600,
+    "height": 2401,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "f465fac6"
+  },
+  "oleo-planta": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "v": "fbf34219"
+  },
+  "bio-envasado": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "v": "f0ace2cd"
+  },
+  "bio-fruto": {
+    "width": 2560,
+    "height": 1509,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "0ef6e466"
+  },
+  "motrade-planta": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "cf3fef6d"
+  },
+  "usa-bodega": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "v": "f116b624"
+  },
+  "europe-refineria": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "6da3709f"
+  },
+  "famar-bodega": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "v": "5e446250"
+  },
+  "puerto": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "03d0db7f"
+  },
+  "equipo": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "61941630"
+  }
+}

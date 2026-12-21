@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { EMPRESAS, META } from '../data/contenido.ts';
+import { ROTULO, RUTAS, UI, ruta, type Lang } from '../lib/site.ts';
+import images from '../data/images.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const etiquetas = {
+  relacion: { es: 'Relación', en: 'Relationship' },
+  sector: { es: 'Sector', en: 'Sector' },
+  geografia: { es: 'Geografía', en: 'Geography' },
+};
+---
+
+<Base
+  lang={lang}
+  title={META.empresas.title[lang]}
+  description={META.empresas.description[lang]}
+  alternas={RUTAS.empresas}
+  migas={[{ nombre: ROTULO.empresas[lang], url: ruta(lang, 'empresas') }]}
+>
+  <PageHead
+    lang={lang}
+    migas={[{ nombre: ROTULO.empresas[lang] }]}
+    eyebrow={es ? 'Empresas e inversiones' : 'Companies and investments'}
+    titulo={es ? 'Un ecosistema empresarial con funciones diferenciadas.' : 'A business ecosystem with distinct roles.'}
+    lead={es
+      ? 'Morano Gruppo integra la cadena de la palma de aceite a través de empresas propias y participaciones. Cada ficha indica la relación con el grupo tal como es: cargo, empresa del grupo, participación o antecedente.'
+      : 'Morano Gruppo integrates the oil palm value chain through its own companies and holdings. Each profile states the relationship with the group as it is: position, group company, shareholding or background.'}
+  >
+    <nav class="jump" aria-label={es ? 'Fichas' : 'Profiles'}>
+      <ul role="list">
+        {EMPRESAS.map((e) => <li><a href={`#${e.id}`}>{e.nombre.replace(/ (S\.A\.S\.|S\.L\.|LLC|S\.A\.)$/, '')}</a></li>)}
+      </ul>
+    </nav>
+  </PageHead>
+
+  <section class="section companies" aria-label={ROTULO.empresas[lang]}>
+    <div class="wrap">
+      {
+        EMPRESAS.map((e, i) => (
+          <article class:list={['company', { 'company--alt': i % 2 === 1 }]} id={e.id} aria-labelledby={`${e.id}-t`}>
+            <figure class="company__img">
+              <Picture name={e.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 520px, 100vw" />
+            </figure>
+            <div class="company__body">
+              {e.logo ? (
+                <img class:list={['company__logo', { 'company__logo--v': e.id === 'morano-gruppo' }]} src={e.logo.src} width={e.logo.w} height={e.logo.h} alt="" loading="lazy" />
+              ) : null}
+              <h2 id={`${e.id}-t`} class="t-lg">{e.nombre}</h2>
+              <dl class="company__facts">
+                <div>
+                  <dt>{etiquetas.relacion[lang]}</dt>
+                  <dd>{e.relacion[lang]}</dd>
+                </div>
+                <div>
+                  <dt>{etiquetas.sector[lang]}</dt>
+                  <dd>{e.sector[lang]}</dd>
+                </div>
+                <div>
+                  <dt>{etiquetas.geografia[lang]}</dt>
+                  <dd>{e.geografia[lang]}</dd>
+                </div>
+              </dl>
+              <p>{e.descripcion[lang]}</p>
+              {e.web && (
+                <a class="link-arrow" href={e.web.url} rel="noopener" target="_blank">
+                  {UI.webOficial[lang]}: {e.web.texto}
+                  <Icon name="arrow-up-right" size={14} />
+                  <span class="visually-hidden">{UI.nuevaVentana[lang]}</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+      <p class="note">
+        {es
+          ? 'Las fichas no incluyen cifras de facturación, contratos, cartera ni porcentajes de participación.'
+          : 'The profiles do not include revenue figures, contracts, portfolios or shareholding percentages.'}
+      </p>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

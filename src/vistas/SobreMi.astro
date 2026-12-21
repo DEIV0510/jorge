@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { BIO, EXPERIENCIA, FILOSOFIA, META } from '../data/contenido.ts';
+import { ROTULO, RUTAS, SITE, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const url = ruta(lang, 'sobre');
+---
+
+<Base lang={lang} title={META.sobre.title[lang]} description={META.sobre.description[lang]} alternas={RUTAS.sobre} migas={[{ nombre: ROTULO.sobre[lang], url }]} ogType="profile">
+  <PageHead lang={lang} migas={[{ nombre: ROTULO.sobre[lang] }]} eyebrow={ROTULO.sobre[lang]} titulo={SITE.nombre} lead={BIO.corta[lang]} />
+
+  <section class="section" aria-labelledby="bio-titulo">
+    <div class="wrap bio">
+      <figure class="bio__portrait">
+        <Picture name="retrato" alt="Jorge Camilo Gnecco Espinosa" sizes="(min-width: 1000px) 400px, 90vw" />
+      </figure>
+      <div class="bio__text">
+        <h2 id="bio-titulo" class="t-lg">{es ? 'Biografía' : 'Biography'}</h2>
+        {BIO.extendida[lang].map((p, i) => <p class:list={{ 'first-para': i === 0 }}>{p}</p>)}
+        <dl class="facts">
+          {
+            BIO.datos.map((d) => (
+              <div>
+                <dt>{d.k[lang]}</dt>
+                <dd>{d.v[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy" aria-labelledby="filosofia-titulo">
+    <div class="wrap philosophy__inner reveal">
+      <p class="eyebrow">{es ? 'Filosofía empresarial' : 'Business philosophy'}</p>
+      <h2 id="filosofia-titulo" class="philosophy__title">{FILOSOFIA.titulo[lang]}</h2>
+      <p>{FILOSOFIA.texto[lang]}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="experiencia-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Experiencia directiva' : 'Executive experience'}</p>
+          <h2 id="experiencia-titulo" class="t-xl">{es ? 'Dirección, inversión e integración.' : 'Leadership, investment and integration.'}</h2>
+        </div>
+      </div>
+      <ol class="exp-list" role="list">
+        {
+          EXPERIENCIA.map((x, i) => (
+            <li class="reveal" data-delay={i * 60}>
+              <span class="exp-list__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{x.titulo[lang]}</h3>
+              <p>{x.texto[lang]}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="more-links">
+        <a class="link-arrow" href={ruta(lang, 'trayectoria')}>{es ? 'Ver la trayectoria' : 'See the career timeline'} <Icon name="arrow" /></a>
+        <a class="link-arrow" href={ruta(lang, 'empresas')}>{es ? 'Ver las empresas' : 'See the companies'} <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

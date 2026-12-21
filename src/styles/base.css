@@ -1,0 +1,362 @@
+/* Fuentes propias (sin servicios externos): Cormorant Garamond (OFL) y Jost (OFL). */
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-300i.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Paleta del brief: azul noche, blanco cálido y gris piedra; el dorado solo como acento. */
+:root {
+  --noche: #0e1726;
+  --noche-2: #142036;
+  --noche-3: #1c2a45;
+  --papel: #fbf9f5;
+  --crema: #f4efe6;
+  --tinta: #161a22;
+  --piedra: #67625a; /* texto secundario sobre claro (≥ 5:1) */
+  --piedra-claro: #b3ada2; /* texto secundario sobre noche (≥ 7:1) */
+  --linea: #ddd6c8;
+  --linea-osc: rgba(244, 239, 230, 0.16);
+  --oro: #b9925a; /* acento sobre noche */
+  --oro-osc: #85622d; /* acento legible sobre claro */
+  --serif: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap: 1240px;
+  --pad: clamp(20px, 5vw, 56px);
+  --header: 76px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 16px);
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 300 17px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html.menu-open body {
+  overflow: hidden;
+}
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+strong {
+  font-weight: 500;
+}
+:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+::selection {
+  background: var(--oro);
+  color: var(--noche);
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--papel);
+  color: var(--noche);
+  font-weight: 400;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ── Tipografía ── */
+.t-display,
+.t-xl,
+.t-lg,
+.t-md {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.t-display {
+  font-size: clamp(40px, 5.8vw, 74px);
+  line-height: 1.04;
+}
+.t-xl {
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.12;
+}
+.t-lg {
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.18;
+}
+.t-md {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.eyebrow,
+.label {
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oro-osc);
+}
+.eyebrow {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.lead {
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.65;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ── Botones y enlaces ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font: 400 13px/1.2 var(--sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.btn .arrow {
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover .arrow,
+.link-arrow:hover .arrow {
+  transform: translateX(4px);
+}
+.btn--gold {
+  background: var(--oro);
+  border-color: var(--oro);
+  color: var(--noche);
+}
+.btn--gold:hover {
+  background: #caa36b;
+  border-color: #caa36b;
+}
+.btn--line {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  color: inherit;
+  background: transparent;
+}
+.btn--line:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.btn--dark {
+  background: var(--noche);
+  border-color: var(--noche);
+  color: var(--papel);
+}
+.btn--dark:hover {
+  background: var(--noche-3);
+}
+.btn--dark[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn--sm {
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 12px;
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font: 400 13px/1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--noche);
+  transition: border-color 0.25s var(--ease);
+}
+.link-arrow:hover {
+  border-color: currentColor;
+}
+.link-arrow .arrow {
+  transition: transform 0.25s var(--ease);
+}
+.link-arrow--muted {
+  color: var(--piedra);
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--linea);
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--noche);
+  cursor: pointer;
+}
+.link-btn:hover {
+  border-color: var(--noche);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ── Entradas al hacer scroll (solo con JavaScript; sin él todo se ve) ── */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.8s var(--ease) var(--d, 0ms),
+    transform 0.8s var(--ease) var(--d, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

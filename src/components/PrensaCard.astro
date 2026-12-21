@@ -1,0 +1,59 @@
+---
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import { TEMAS, type Publicacion } from '../data/prensa.ts';
+import { UI, fecha, type Lang } from '../lib/site.ts';
+import images from '../data/images.json';
+
+interface Props {
+  lang: Lang;
+  p: Publicacion;
+  /** Variante compacta (portada): sin temas ni enlace a X. */
+  compacta?: boolean;
+}
+const { lang, p, compacta = false } = Astro.props;
+const verbo = p.formato === 'audio' ? UI.escuchar[lang] : p.formato === 'video' ? UI.ver[lang] : UI.leer[lang];
+const donde = p.plataforma ?? p.medio;
+const formato = p.formato === 'audio' ? (lang === 'es' ? 'Pódcast' : 'Podcast') : p.formato === 'video' ? 'Video' : null;
+---
+
+<article class:list={['press', { 'press--compacta': compacta }]} data-temas={p.temas.join(' ')}>
+  <a class="press__media" href={p.url} rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+    <Picture name={p.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 120px" />
+    {formato && <span class="press__badge"><Icon name="play" size={12} />{formato}{p.duracion ? ` · ${p.duracion}` : ''}</span>}
+  </a>
+  <div class="press__body">
+    <p class="press__meta">
+      <span class="press__medio">{p.medio}</span>
+      {p.fecha && <time datetime={p.fecha}>{fecha(p.fecha, lang)}</time>}
+    </p>
+    <h3 class="press__title">
+      <a href={p.url} rel="noopener" target="_blank" lang={p.idioma !== lang ? p.idioma : undefined}>{p.titulo}</a>
+    </h3>
+    <p class="press__text">{p.resumen[lang]}</p>
+    {
+      !compacta && (
+        <p class="press__temas">
+          {p.temas.map((t) => (
+            <span>{TEMAS[t][lang]}</span>
+          ))}
+        </p>
+      )
+    }
+    <p class="press__links">
+      <a class="link-arrow" href={p.url} rel="noopener" target="_blank">
+        {verbo} {lang === 'es' ? 'en' : 'on'} {donde}
+        <Icon name="arrow-up-right" size={14} />
+        <span class="visually-hidden">{UI.nuevaVentana[lang]}</span>
+      </a>
+      {
+        !compacta && p.x && (
+          <a class="link-arrow link-arrow--muted" href={p.x} rel="noopener" target="_blank">
+            {lang === 'es' ? 'Publicación en X' : 'Post on X'}
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        )
+      }
+    </p>
+  </div>
+</article>

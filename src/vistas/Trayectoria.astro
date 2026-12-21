@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { HITOS, META } from '../data/contenido.ts';
+import { ROTULO, RUTAS, UI, ruta, type Lang } from '../lib/site.ts';
+import images from '../data/images.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<Base
+  lang={lang}
+  title={META.trayectoria.title[lang]}
+  description={META.trayectoria.description[lang]}
+  alternas={RUTAS.trayectoria}
+  migas={[{ nombre: ROTULO.trayectoria[lang], url: ruta(lang, 'trayectoria') }]}
+>
+  <PageHead
+    lang={lang}
+    migas={[{ nombre: ROTULO.trayectoria[lang] }]}
+    eyebrow={ROTULO.trayectoria[lang]}
+    titulo={es ? 'Una trayectoria construida por etapas.' : 'A career built in stages.'}
+    lead={es
+      ? 'De los orígenes de Morano Gruppo en 1988 a la integración agroindustrial y la proyección en Europa y Estados Unidos. Cada hito se despliega con su contexto y sus fuentes.'
+      : 'From the origins of Morano Gruppo in 1988 to agro-industrial integration and expansion into Europe and the United States. Each milestone opens with its context and sources.'}
+  />
+
+  <section class="section" aria-label={ROTULO.trayectoria[lang]}>
+    <div class="wrap">
+      <div class="timeline-tools">
+        <button class="link-btn" type="button" data-toggle-all data-open-text={es ? 'Desplegar todo' : 'Expand all'} data-close-text={es ? 'Plegar todo' : 'Collapse all'}>
+          {es ? 'Desplegar todo' : 'Expand all'}
+        </button>
+      </div>
+      <ol class="timeline" role="list">
+        {
+          HITOS.map((h, i) => (
+            <li class="timeline__item" id={h.id}>
+              <details class="milestone" open={i === 0}>
+                <summary>
+                  <span class="milestone__date">{h.fecha[lang]}</span>
+                  <span class="milestone__head">
+                    <span class="milestone__title">{h.titulo[lang]}</span>
+                    <span class="milestone__summary">{h.resumen[lang]}</span>
+                  </span>
+                  <span class="milestone__toggle" aria-hidden="true">
+                    <Icon name="plus" size={20} />
+                  </span>
+                </summary>
+                <div class:list={['milestone__body', { 'milestone__body--foto': h.foto }]}>
+                  <div>
+                    {h.detalle.map((d) => <p>{d[lang]}</p>)}
+                    {h.fuentes.length > 0 && (
+                      <div class="sources">
+                        <p class="label">{h.fuentes.length > 1 ? UI.fuentes[lang] : UI.fuente[lang]}</p>
+                        <ul role="list">
+                          {h.fuentes.map((f) => (
+                            <li>
+                              <a href={f.url} rel="noopener" target="_blank">
+                                <span class="sources__medio">{f.medio}</span> {f.titulo[lang]}
+                                <Icon name="arrow-up-right" size={13} />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <a class="btn btn--line btn--sm" href={`${ruta(lang, h.enlace.pagina)}${h.enlace.ancla ? '#' + h.enlace.ancla : ''}`}>
+                      {h.enlace.texto[lang]} <Icon name="arrow" />
+                    </a>
+                  </div>
+                  {h.foto && (
+                    <figure class="milestone__img">
+                      <Picture name={h.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 380px, 90vw" />
+                    </figure>
+                  )}
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

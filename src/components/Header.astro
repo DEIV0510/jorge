@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { NAV, ROTULO, SITE, UI, otro, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+  alternas: Record<Lang, string>;
+}
+const { lang, alternas } = Astro.props;
+const o = otro(lang);
+const aqui = alternas[lang];
+// Sección activa: la página o cualquier subpágina suya (artículos de Visión).
+const activa = (href: string) => (aqui === href ? 'page' : aqui.startsWith(href) && href !== ruta(lang) ? 'true' : undefined);
+---
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href={ruta(lang)} aria-label={`${SITE.nombre} — ${ROTULO.inicio[lang]}`}>
+      <span class="brand__name">Jorge Camilo Gnecco</span>
+      <span class="brand__role">{SITE.cargo[lang]}</span>
+    </a>
+    <nav class="site-nav" aria-label={UI.principal[lang]}>
+      <ul role="list">
+        {
+          NAV.map((p) => (
+            <li>
+              <a href={ruta(lang, p)} aria-current={activa(ruta(lang, p))}>
+                {ROTULO[p][lang]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="lang" href={alternas[o]} hreflang={o} lang={o}>
+        <span aria-hidden="true">{UI.cambiarCorto[lang]}</span>
+        <span class="visually-hidden">{UI.cambiar[lang]}</span>
+      </a>
+      <a class="btn btn--line btn--sm site-header__cta" href={ruta(lang, 'contacto')} aria-current={activa(ruta(lang, 'contacto'))}>
+        {ROTULO.contacto[lang]}
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu-movil">
+        <Icon name="menu" />
+        <span class="visually-hidden">{UI.menu[lang]}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu-movil" class="menu" aria-label={UI.menu[lang]}>
+  <div class="menu__top">
+    <a class="brand" href={ruta(lang)} data-menu-close>
+      <span class="brand__name">Jorge Camilo Gnecco</span>
+    </a>
+    <button class="icon-btn" type="button" data-menu-close>
+      <Icon name="close" />
+      <span class="visually-hidden">{UI.cerrar[lang]}</span>
+    </button>
+  </div>
+  <nav class="menu__nav" aria-label={UI.principal[lang]}>
+    <ol role="list">
+      {
+        (['inicio', ...NAV, 'contacto'] as const).map((p) => (
+          <li>
+            <a href={ruta(lang, p)} data-menu-close aria-current={aqui === ruta(lang, p) ? 'page' : undefined}>
+              {ROTULO[p][lang]}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <div class="menu__foot">
+    <a href={alternas[o]} hreflang={o} lang={o}>{UI.cambiar[lang]}</a>
+    <a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+    <a href={SITE.x} rel="noopener" target="_blank">X</a>
+  </div>
+</dialog>

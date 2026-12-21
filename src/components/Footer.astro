@@ -1,0 +1,57 @@
+---
+import { EMPRESAS } from '../data/contenido.ts';
+import { NAV, ROTULO, SITE, UI, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const empresas = EMPRESAS.filter((e) => e.web);
+const anio = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__id">
+        <p class="site-footer__name">{SITE.nombre}</p>
+        <p class="site-footer__role">{SITE.cargo[lang]}</p>
+        <p class="site-footer__motto">
+          {lang === 'es' ? 'Construyendo empresas. Conectando mercados.' : 'Building companies. Connecting markets.'}
+        </p>
+      </div>
+      <nav class="site-footer__col" aria-label={lang === 'es' ? 'Secciones' : 'Sections'}>
+        <p class="label">{lang === 'es' ? 'Secciones' : 'Sections'}</p>
+        <ul role="list">
+          {NAV.map((p) => <li><a href={ruta(lang, p)}>{ROTULO[p][lang]}</a></li>)}
+          <li><a href={ruta(lang, 'contacto')}>{ROTULO.contacto[lang]}</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label={lang === 'es' ? 'Empresas' : 'Companies'}>
+        <p class="label">{lang === 'es' ? 'Empresas' : 'Companies'}</p>
+        <ul role="list">
+          {
+            empresas.map((e) => (
+              <li>
+                <a href={e.web!.url} rel="noopener" target="_blank">
+                  {e.nombre.replace(/ (S\.A\.S\.|S\.L\.|LLC|S\.A\.)$/, '')}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <p class="label">{lang === 'es' ? 'Redes' : 'Social'}</p>
+        <ul role="list">
+          <li><a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href={SITE.x} rel="noopener" target="_blank">X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {anio} {SITE.nombre}. {UI.derechos[lang]}</p>
+      <p><a href={ruta(lang, 'privacidad')}>{ROTULO.privacidad[lang]}</a></p>
+    </div>
+  </div>
+</footer>

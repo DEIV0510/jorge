@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import PrensaCard from '../components/PrensaCard.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { ARTICULOS, type Articulo } from '../data/contenido.ts';
+import { PRENSA } from '../data/prensa.ts';
+import { ROTULO, RUTAS, SITE, fecha, ruta, type Lang } from '../lib/site.ts';
+import images from '../data/images.json';
+
+interface Props {
+  lang: Lang;
+  a: Articulo;
+}
+const { lang, a } = Astro.props;
+const es = lang === 'es';
+const alternas = { es: `${RUTAS.vision.es}${a.slug.es}/`, en: `${RUTAS.vision.en}${a.slug.en}/` };
+const relacionados = PRENSA.filter((p) => !p.formato && p.temas.some((t) => a.relacionados.includes(t))).slice(0, 4);
+const otros = ARTICULOS.filter((x) => x !== a);
+const ld = [
+  {
+    '@type': 'Article',
+    headline: a.titulo[lang],
+    description: a.entrada[lang],
+    inLanguage: es ? 'es-CO' : 'en',
+    datePublished: a.fecha,
+    image: `${SITE.url}/img/${a.foto}-1280.jpg`,
+    author: { '@id': `${SITE.url}/#persona` },
+    publisher: { '@id': `${SITE.url}/#persona` },
+    mainEntityOfPage: SITE.url + alternas[lang],
+  },
+];
+const titulo = `${a.titulo[lang].replace(/\.$/, '')} | ${SITE.nombre}`;
+---
+
+<Base
+  lang={lang}
+  title={titulo}
+  description={`${a.entrada[lang]}`}
+  alternas={alternas}
+  migas={[
+    { nombre: ROTULO.vision[lang], url: ruta(lang, 'vision') },
+    { nombre: a.titulo[lang], url: alternas[lang] },
+  ]}
+  ld={ld}
+  ogType="article"
+>
+  <PageHead lang={lang} migas={[{ nombre: ROTULO.vision[lang], url: ruta(lang, 'vision') }, { nombre: a.tema[lang] }]} eyebrow={a.tema[lang]} titulo={a.titulo[lang]}>
+    <p class="byline">
+      {SITE.nombre} · <time datetime={a.fecha}>{fecha(a.fecha, lang)}</time>
+    </p>
+  </PageHead>
+
+  <article class="section post">
+    <div class="wrap post__grid">
+      <figure class="post__img">
+        <Picture name={a.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 420px, 100vw" priority />
+      </figure>
+      <div class="post__body">
+        <p class="post__lead">{a.entrada[lang]}</p>
+        {a.cuerpo.map((p) => <p>{p[lang]}</p>)}
+        <p class="post__sign">— {SITE.nombre}</p>
+      </div>
+    </div>
+  </article>
+
+  {
+    relacionados.length > 0 && (
+      <section class="section section--tint" aria-labelledby="rel-titulo">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">{es ? 'Relacionado' : 'Related'}</p>
+              <h2 id="rel-titulo" class="t-xl">{es ? 'Sobre este tema en los medios.' : 'On this topic in the media.'}</h2>
+            </div>
+          </div>
+          <div class="press-grid press-grid--two">
+            {relacionados.map((p) => (
+              <PrensaCard lang={lang} p={p} compacta />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-label={es ? 'Otros artículos' : 'Other articles'}>
+    <div class="wrap more-posts">
+      {
+        otros.map((o) => (
+          <a class="more-posts__item" href={`${ruta(lang, 'vision')}${o.slug[lang]}/`}>
+            <span class="label">{o.tema[lang]}</span>
+            <span class="more-posts__title">{o.titulo[lang]}</span>
+            <Icon name="arrow" />
+          </a>
+        ))
+      }
+      <a class="link-arrow" href={ruta(lang, 'vision')}>{es ? 'Volver a Visión y pensamiento' : 'Back to Vision and thinking'} <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

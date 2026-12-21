@@ -1,0 +1,34 @@
+---
+// Iconografía lineal propia (trazo 1.5, esquinas rectas), sobria. Decorativa salvo que se pase "label".
+interface Props {
+  name: keyof typeof ICONS;
+  class?: string;
+  label?: string;
+  size?: number;
+}
+const ICONS = {
+  arrow: '<path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  'arrow-up-right': '<path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  close: '<path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  menu: '<path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  plus: '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+} as const;
+const { name, class: cls = '', label, size = 24 } = Astro.props;
+const vb = name === 'arrow' ? '0 0 15 10' : '0 0 24 24';
+const w = name === 'arrow' ? 16 : size;
+const h = name === 'arrow' ? 10 : size;
+---
+
+<svg
+  class:list={['icon', `icon-${name}`, cls, { arrow: name === 'arrow' }]}
+  viewBox={vb}
+  width={w}
+  height={h}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  set:html={ICONS[name]}
+/>

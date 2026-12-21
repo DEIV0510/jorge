@@ -1,0 +1,107 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LANGS, ROTULO, SITE, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Dirección de esta página en cada idioma, p. ej. { es: '/sobre-mi/', en: '/en/about/' }. */
+  alternas: Record<Lang, string>;
+  /** Migas para BreadcrumbList (sin la portada, que se añade sola). */
+  migas?: { nombre: string; url: string }[];
+  /** Datos estructurados adicionales de la página (Article, etc.). */
+  ld?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article' | 'profile';
+}
+const { lang, title, description, alternas, migas = [], ld = [], noindex = false, ogType = 'website' } = Astro.props;
+
+const canonical = SITE.url + alternas[lang];
+const persona = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/#persona`,
+  name: SITE.nombre,
+  alternateName: SITE.corto,
+  url: `${SITE.url}/`,
+  image: `${SITE.url}/img/retrato-800.jpg`,
+  jobTitle: SITE.cargo[lang],
+  birthPlace: { '@type': 'Place', name: 'Santa Marta, Magdalena, Colombia' },
+  nationality: { '@type': 'Country', name: 'Colombia' },
+  worksFor: { '@type': 'Organization', '@id': `${SITE.url}/#morano-gruppo`, name: 'Morano Gruppo', url: SITE.gruppo },
+  sameAs: [SITE.linkedin, SITE.x],
+};
+const grafo: Record<string, unknown>[] = [
+  persona,
+  { '@type': 'Organization', '@id': `${SITE.url}/#morano-gruppo`, name: 'Morano Gruppo', url: SITE.gruppo, foundingDate: '1988' },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#web`,
+    url: `${SITE.url}/`,
+    name: SITE.nombre,
+    inLanguage: ['es-CO', 'en'],
+    publisher: { '@id': `${SITE.url}/#persona` },
+  },
+];
+if (migas.length) {
+  grafo.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nombre: ROTULO.inicio[lang], url: ruta(lang) }, ...migas].map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m.nombre,
+      item: SITE.url + m.url,
+    })),
+  });
+}
+grafo.push(...ld);
+const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang === 'es' ? 'es-CO' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE.url + alternas[l]} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE.url + alternas.es} />}
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={SITE.nombre} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.url + SITE.og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CO'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1726" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/cormorant-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={ldJson} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <Header lang={lang} alternas={alternas} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+import V from '../../vistas/Articulo.astro';
+import { ARTICULOS, type Articulo } from '../../data/contenido.ts';
+
+export function getStaticPaths() {
+  return ARTICULOS.map((a) => ({ params: { slug: a.slug.es }, props: { a } }));
+}
+const { a } = Astro.props as { a: Articulo };
+---
+
+<V lang="es" a={a} />

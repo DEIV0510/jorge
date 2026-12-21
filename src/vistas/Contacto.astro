@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACTO as C, META } from '../data/contenido.ts';
+import { ROTULO, RUTAS, SITE, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<Base lang={lang} title={META.contacto.title[lang]} description={META.contacto.description[lang]} alternas={RUTAS.contacto} migas={[{ nombre: ROTULO.contacto[lang], url: ruta(lang, 'contacto') }]}>
+  <PageHead lang={lang} migas={[{ nombre: ROTULO.contacto[lang] }]} eyebrow={ROTULO.contacto[lang]} titulo={C.titulo[lang]} lead={C.texto[lang]} />
+
+  <section class="section" aria-label={ROTULO.contacto[lang]}>
+    <div class="wrap contact">
+      <form
+        class="form"
+        data-contact
+        data-ok={C.ok[lang]}
+        data-error={C.error[lang]}
+        data-revisar={C.revisar[lang]}
+        data-muchos={C.muchos[lang]}
+        data-preview={C.vistaPrevia[lang]}
+        data-enviando={C.enviando[lang]}
+        data-lang={lang}
+        novalidate
+      >
+        <div class="form__row">
+          <div class="field">
+            <label for="f-nombre">{C.campos.nombre[lang]}</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="f-org">{C.campos.organizacion[lang]} <span class="field__opt">({C.campos.opcional[lang]})</span></label>
+            <input id="f-org" name="organizacion" type="text" autocomplete="organization" maxlength="160" />
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-correo">{C.campos.correo[lang]}</label>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="160" inputmode="email" />
+          </div>
+          <div class="field">
+            <label for="f-pais">{C.campos.pais[lang]} <span class="field__opt">({C.campos.opcional[lang]})</span></label>
+            <input id="f-pais" name="pais" type="text" autocomplete="country-name" maxlength="80" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-motivo">{C.campos.motivo[lang]}</label>
+          <select id="f-motivo" name="motivo" required>
+            <option value="">{C.elegir[lang]}</option>
+            {C.motivos.map((m) => <option value={m.v}>{m.t[lang]}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-mensaje">{C.campos.mensaje[lang]}</label>
+          <textarea id="f-mensaje" name="mensaje" rows="6" required minlength="10" maxlength="4000"></textarea>
+        </div>
+        <div class="field field--hp" aria-hidden="true">
+          <label for="f-web">Web</label>
+          <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="check">
+          <input id="f-ok" name="consentimiento" type="checkbox" required />
+          <label for="f-ok">
+            {C.consentimiento[lang].split(C.privacidad[lang])[0]}<a href={ruta(lang, 'privacidad')}>{C.privacidad[lang]}</a>{C.consentimiento[lang].split(C.privacidad[lang])[1]}
+          </label>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--dark" type="submit">{C.enviar[lang]} <Icon name="arrow" /></button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </div>
+        <noscript><p class="form__status">{es ? 'Para enviar el formulario es necesario activar JavaScript.' : 'JavaScript is required to send the form.'}</p></noscript>
+      </form>
+
+      <aside class="contact__aside" aria-labelledby="otros-titulo">
+        <h2 id="otros-titulo" class="label">{C.otrosTitulo[lang]}</h2>
+        <div class="contact__block">
+          <p class="contact__k">{C.gruppo[lang]}</p>
+          <p><a href={`mailto:${SITE.gruppoEmail}`}>{SITE.gruppoEmail}</a></p>
+          <p><a href={SITE.gruppo} rel="noopener" target="_blank">moranogruppo.com</a></p>
+        </div>
+        <div class="contact__block">
+          <p class="contact__k">{C.redes[lang]}</p>
+          <p><a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a></p>
+          <p><a href={SITE.x} rel="noopener" target="_blank">X · @jorgegneccoce</a></p>
+        </div>
+        <p class="contact__note">{C.aviso[lang]}</p>
+      </aside>
+    </div>
+  </section>
+</Base>

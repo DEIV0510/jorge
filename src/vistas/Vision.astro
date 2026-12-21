@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import PrensaCard from '../components/PrensaCard.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { ARTICULOS, META, TEMAS_VISION } from '../data/contenido.ts';
+import { PRENSA } from '../data/prensa.ts';
+import { ROTULO, RUTAS, fecha, ruta, type Lang } from '../lib/site.ts';
+import images from '../data/images.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const enMedios = PRENSA.filter((p) => !p.formato && p.temas.some((t) => t === 'saf' || t === 'internacional')).slice(0, 4);
+---
+
+<Base lang={lang} title={META.vision.title[lang]} description={META.vision.description[lang]} alternas={RUTAS.vision} migas={[{ nombre: ROTULO.vision[lang], url: ruta(lang, 'vision') }]}>
+  <PageHead
+    lang={lang}
+    migas={[{ nombre: ROTULO.vision[lang] }]}
+    eyebrow={es ? 'Visión y pensamiento' : 'Vision and thinking'}
+    titulo={es ? 'Ideas sobre industria, negocios e internacionalización.' : 'Ideas on industry, business and internationalization.'}
+    lead={es
+      ? 'Artículos y opiniones sobre agroindustria, integración empresarial, comercio exterior y el papel de la palma colombiana en la transición energética.'
+      : 'Articles and views on agribusiness, business integration, foreign trade and the role of Colombian palm in the energy transition.'}
+  />
+
+  <section class="section" aria-labelledby="articulos-titulo">
+    <div class="wrap">
+      <h2 id="articulos-titulo" class="visually-hidden">{es ? 'Artículos' : 'Articles'}</h2>
+      <div class="articles">
+        {
+          ARTICULOS.map((a) => (
+            <article class="article-card reveal">
+              <a class="article-card__media" href={`${ruta(lang, 'vision')}${a.slug[lang]}/`} tabindex="-1" aria-hidden="true">
+                <Picture name={a.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 560px, 100vw" />
+              </a>
+              <div class="article-card__body">
+                <p class="press__meta">
+                  <span class="press__medio">{a.tema[lang]}</span>
+                  <time datetime={a.fecha}>{fecha(a.fecha, lang)}</time>
+                </p>
+                <h3 class="article-card__title">
+                  <a href={`${ruta(lang, 'vision')}${a.slug[lang]}/`}>{a.titulo[lang]}</a>
+                </h3>
+                <p>{a.entrada[lang]}</p>
+                <a class="link-arrow" href={`${ruta(lang, 'vision')}${a.slug[lang]}/`} aria-hidden="true" tabindex="-1">
+                  {es ? 'Leer el artículo' : 'Read the article'} <Icon name="arrow" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="temas-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Temas' : 'Topics'}</p>
+          <h2 id="temas-titulo" class="t-xl">{es ? 'Sobre qué escribe y opina.' : 'What he writes and speaks about.'}</h2>
+        </div>
+      </div>
+      <ul class="topics" role="list">
+        {
+          TEMAS_VISION.map((t, i) => (
+            <li class="reveal" data-delay={i * 60}>
+              <h3>{t.titulo[lang]}</h3>
+              <p>{t.texto[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="medios-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Sus ideas en los medios' : 'His views in the media'}</p>
+          <h2 id="medios-titulo" class="t-xl">{es ? 'Entrevistas recientes.' : 'Recent interviews.'}</h2>
+        </div>
+        <a class="link-arrow" href={ruta(lang, 'prensa')}>{es ? 'Toda la prensa' : 'All press'} <Icon name="arrow" /></a>
+      </div>
+      <div class="press-grid press-grid--two">
+        {enMedios.map((p) => <PrensaCard lang={lang} p={p} compacta />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>

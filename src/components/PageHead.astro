@@ -1,0 +1,25 @@
+---
+// Encabezado de las páginas interiores: migas, título y entrada, sobre azul noche.
+import { ROTULO, ruta, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+  migas: { nombre: string; url?: string }[];
+  eyebrow?: string;
+  titulo: string;
+  lead?: string;
+}
+const { lang, migas, eyebrow, titulo, lead } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <ol class="crumbs" role="list">
+      <li><a href={ruta(lang)}>{ROTULO.inicio[lang]}</a></li>
+      {migas.map((m, i) => (i === migas.length - 1 || !m.url ? <li aria-current="page">{m.nombre}</li> : <li><a href={m.url}>{m.nombre}</a></li>))}
+    </ol>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="t-display">{titulo}</h1>
+    {lead && <p class="lead page-head__lead">{lead}</p>}
+    <slot />
+  </div>
+</header>

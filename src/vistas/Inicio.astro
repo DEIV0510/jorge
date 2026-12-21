@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import PrensaCard from '../components/PrensaCard.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import { BIO, CIFRAS, CONCEPTO, EMPRESAS, FILOSOFIA, HERO, HITOS, META } from '../data/contenido.ts';
+import { MEDIOS, PRENSA } from '../data/prensa.ts';
+import { RUTAS, SITE, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const recientes = PRENSA.filter((p) => !p.formato).slice(0, 3);
+const empresas = EMPRESAS.filter((e) => e.logo && e.id !== 'morano-gruppo');
+const gruppo = EMPRESAS[0];
+---
+
+<Base lang={lang} title={META.inicio.title[lang]} description={META.inicio.description[lang]} alternas={RUTAS.inicio} ogType="profile">
+  <section class="hero" aria-labelledby="hero-nombre">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow hero__eyebrow">{HERO.subtitulo[lang][0]}</p>
+        <h1 id="hero-nombre" class="hero__name">
+          <span>Jorge Camilo</span>
+          <span>Gnecco Espinosa</span>
+        </h1>
+        <p class="hero__headline">{HERO.titular[lang]}</p>
+        <ul class="hero__roles" role="list">
+          {HERO.subtitulo[lang].slice(1).map((s) => <li>{s}</li>)}
+        </ul>
+        <p class="hero__lede">{HERO.texto[lang]}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href={ruta(lang, 'trayectoria')}>{HERO.ctaTrayectoria[lang]} <Icon name="arrow" /></a>
+          <a class="btn btn--line" href={ruta(lang, 'empresas')}>{HERO.ctaEmpresas[lang]}</a>
+          <a class="link-arrow hero__third" href={ruta(lang, 'prensa')}>{HERO.ctaPrensa[lang]} <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <figure class="hero__portrait">
+        <Picture
+          name="retrato"
+          alt={es ? 'Jorge Camilo Gnecco Espinosa' : 'Jorge Camilo Gnecco Espinosa'}
+          sizes="(min-width: 1000px) 440px, (min-width: 640px) 60vw, 88vw"
+          priority
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="figures" aria-label={es ? 'Datos principales' : 'Key facts'}>
+    <div class="wrap">
+      <dl class="figures__grid">
+        {
+          CIFRAS.map((c, i) => (
+            <div class="figure reveal" data-delay={i * 80}>
+              <dt>{c.valor}</dt>
+              <dd>{c.texto[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section intro" aria-labelledby="intro-titulo">
+    <div class="wrap intro__grid">
+      <div class="reveal">
+        <p class="eyebrow">{es ? 'Sobre mí' : 'About'}</p>
+        <h2 id="intro-titulo" class="t-xl">{es ? 'Empresario colombiano, con una visión que conecta Colombia, Europa y Estados Unidos.' : 'A Colombian entrepreneur with a vision linking Colombia, Europe and the United States.'}</h2>
+      </div>
+      <div class="intro__text reveal" data-delay="80">
+        <p>{BIO.corta[lang]}</p>
+        <a class="link-arrow" href={ruta(lang, 'sobre')}>{es ? 'Leer la biografía completa' : 'Read the full biography'} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept" aria-label={es ? 'Concepto' : 'Concept'}>
+    <div class="wrap">
+      <p class="concept__lines reveal">
+        {CONCEPTO.map((c) => <span>{c[lang]}</span>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="section companies-home" aria-labelledby="empresas-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Empresas e inversiones' : 'Companies and investments'}</p>
+          <h2 id="empresas-titulo" class="t-xl">{es ? 'Un ecosistema integrado en la cadena de la palma.' : 'An ecosystem integrated along the palm value chain.'}</h2>
+        </div>
+        <a class="link-arrow" href={ruta(lang, 'empresas')}>{es ? 'Ver todas las fichas' : 'See all profiles'} <Icon name="arrow" /></a>
+      </div>
+      <div class="gruppo-feature reveal">
+        <Picture name="planta-tanques" alt={es ? 'Tanques de almacenamiento en una planta de Morano Gruppo' : 'Storage tanks at a Morano Gruppo plant'} sizes="(min-width: 1000px) 640px, 100vw" class="gruppo-feature__img" />
+        <div class="gruppo-feature__body">
+          <img class="gruppo-feature__logo" src={gruppo.logo!.src} width={gruppo.logo!.w} height={gruppo.logo!.h} alt="Morano Gruppo" loading="lazy" />
+          <p class="label">{gruppo.relacion[lang]}</p>
+          <p>{gruppo.descripcion[lang]}</p>
+          <a class="link-arrow" href={gruppo.web!.url} rel="noopener" target="_blank">{gruppo.web!.texto} <Icon name="arrow-up-right" size={14} /></a>
+        </div>
+      </div>
+      <ul class="logo-grid" role="list">
+        {
+          empresas.map((e, i) => (
+            <li class="reveal" data-delay={i * 60}>
+              <a href={`${ruta(lang, 'empresas')}#${e.id}`}>
+                <img src={e.logo!.src} width={e.logo!.w} height={e.logo!.h} alt={e.nombre} loading="lazy" />
+                <span class="logo-grid__name">{e.nombre}</span>
+                <span class="logo-grid__rel">{e.sector[lang]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="trayectoria-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Trayectoria' : 'Career'}</p>
+          <h2 id="trayectoria-titulo" class="t-xl">{es ? 'De la diversificación a la integración agroindustrial.' : 'From diversification to agro-industrial integration.'}</h2>
+        </div>
+        <a class="link-arrow" href={ruta(lang, 'trayectoria')}>{HERO.ctaTrayectoria[lang]} <Icon name="arrow" /></a>
+      </div>
+      <ol class="mini-timeline" role="list">
+        {
+          HITOS.map((h, i) => (
+            <li class="reveal" data-delay={i * 60}>
+              <a href={`${ruta(lang, 'trayectoria')}#${h.id}`}>
+                <span class="mini-timeline__date">{h.fecha[lang]}</span>
+                <span class="mini-timeline__title">{h.titulo[lang]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="prensa-titulo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <div>
+          <p class="eyebrow">{es ? 'Prensa' : 'Press'}</p>
+          <h2 id="prensa-titulo" class="t-xl">{es ? 'En los medios.' : 'In the media.'}</h2>
+        </div>
+        <a class="link-arrow" href={ruta(lang, 'prensa')}>{HERO.ctaPrensa[lang]} <Icon name="arrow" /></a>
+      </div>
+      <div class="press-grid press-grid--home">
+        {recientes.map((p) => <PrensaCard lang={lang} p={p} compacta />)}
+      </div>
+      <p class="outlets reveal">
+        <span class="label">{es ? 'Ha sido entrevistado o citado por' : 'Interviewed or quoted by'}</span>
+        <span class="outlets__list">{MEDIOS.join(' · ')}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="quote" aria-labelledby="quote-titulo">
+    <div class="wrap quote__grid">
+      <Picture name="cultivo-palma" alt="" sizes="(min-width: 1000px) 50vw, 100vw" class="quote__img" />
+      <div class="quote__body reveal">
+        <p class="eyebrow">{es ? 'Visión y pensamiento' : 'Vision and thinking'}</p>
+        <h2 id="quote-titulo" class="quote__title">{FILOSOFIA.titulo[lang]}</h2>
+        <p>{FILOSOFIA.texto[lang]}</p>
+        <p class="quote__sign">— {SITE.nombre}</p>
+        <a class="link-arrow" href={ruta(lang, 'vision')}>{es ? 'Leer artículos y opiniones' : 'Read articles and views'} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaContacto lang={lang} />
+</Base>
