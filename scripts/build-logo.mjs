@@ -1,50 +1,69 @@
-// Logo «Jorge Camilo Gnecco — Organización Morano» (de la web anterior) a fondo
-// transparente, en color claro para las zonas azul noche de la web.
-// El original es gris sobre blanco: la oscuridad de cada píxel pasa a ser su
-// opacidad, así se conservan el suavizado de las letras y el brillo de las líneas.
+// Logo «JORGE CAMILO GNECCO» (diciembre de 2026) en vector.
+// El cliente lo entregó en JPEG (nuevologo.jpeg y nuevologo2.jpeg, sobre gris claro): aquí
+// está redibujado con las medidas exactas del original y comparado píxel a píxel.
+// Dos tonos, los del cliente: dorado claro para fondo oscuro y dorado oscuro para fondo claro.
 //
-// Uso: npm run logo → public/brand/jcg-logo-claro-{480,960}.{png,webp}
+// Uso: npm run logo → public/brand/jcg-logo{,-oscuro}.svg y src/data/logo.json (trazos)
+//      npm run logo -- comprobar <nuevologo.jpeg>   (coincidencia con el original)
 import sharp from 'sharp';
+import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = 'C:/Users/Lenovo/Desktop/MATERIAL-CLIENTES/jorge-camilo-gnecco/web-actual/logo-jorge-camilo-gnecco.png';
-const OUT = join(root, 'public', 'brand');
-const COLOR = { r: 0xf4, g: 0xef, b: 0xe6 }; // blanco cálido de la web
+export const CLARO = '#d0ab63'; // sobre azul noche
+export const OSCURO = '#8e6b28'; // sobre blanco cálido
 
-const { data, info } = await sharp(SRC).flatten({ background: '#ffffff' }).greyscale().raw().toBuffer({ resolveWithObject: true });
-const { width: W, height: H } = info;
-// Tinta del logo = mediana de los píxeles oscuros (el gris del texto): a partir de ahí, opacidad total.
-const oscuros = [...data].filter((v) => v < 128).sort((a, b) => a - b);
-const min = oscuros[oscuros.length >> 1];
+// Centro de cada letra redonda: radio 109 al centro del trazo de 15.
+const R = 109, COS = 81.3, SIN = 72.6;
+const O = (x, y) => `M${x - R} ${y}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0z`;
+const C = (x, y) => `M${x + COS} ${y - SIN}A${R} ${R} 0 1 0 ${x + COS} ${y + SIN}`;
+const G = (x, y) => `M${x + COS} ${y - SIN}A${R} ${R} 0 1 0 ${x + R} ${y}H${x + 7.4}`;
+const E = (x, y) => [-R, 0, R].map((d) => `M${x} ${y + d}h130.5`).join('');
+const [Y1, Y2, Y3] = [118.5, 487.5, 855.5];
 
-// Opacidad: blanco → 0; el gris más oscuro del logo → 255.
-const rgba = Buffer.alloc(W * H * 4);
-let x0 = W, y0 = H, x1 = -1, y1 = -1;
-for (let i = 0; i < W * H; i++) {
-  const g = data[i];
-  let a = g >= 250 ? 0 : Math.round(((255 - g) * 255) / (255 - min));
-  a = Math.max(0, Math.min(255, a));
-  rgba[i * 4] = COLOR.r;
-  rgba[i * 4 + 1] = COLOR.g;
-  rgba[i * 4 + 2] = COLOR.b;
-  rgba[i * 4 + 3] = a;
-  if (a > 10) {
-    const x = i % W, y = (i / W) | 0;
-    if (x < x0) x0 = x;
-    if (x > x1) x1 = x;
-    if (y < y0) y0 = y;
-    if (y > y1) y1 = y;
+const TRAZOS = [
+  'M119.5 2V173A55 55 0 0 1 9.7 173', // J
+  O(430.5, Y1),
+  'M741.6 235.5V9.5H797A58.5 58.5 0 0 1 797 126.5H741.6', // R sin la pierna
+  G(1158.5, Y1),
+  E(1468, Y1),
+  C(118.5, Y2),
+  'M996 371V604', // I
+  'M1154 371V596.3H1263.5', // L
+  O(1481.9, Y2),
+  G(118.5, Y3),
+  E(619, Y3),
+  C(948, Y3),
+  C(1215, Y3),
+  O(1481.9, Y3),
+].join('');
+const RELLENOS = [
+  'M797.5 133L813 130L865 235.5H847z', // pierna de la R
+  'M395.6 371H397.2L504.6 604H487L396.4 407.3L306.2 604H288.2z', // A
+  'M616.9 370.5L731.4 530.5L845.7 370.5V604H830.3V416.5L731.4 556.5L632.2 416.5V604H616.9z', // M
+  'M338 739L495.7 928.5V739H511V971.7L353.5 782.3V972H338z', // N
+].join('');
+const VB = '2 2 1597 970';
+
+const svg = (color) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" role="img" aria-label="Jorge Camilo Gnecco"><path fill="none" stroke="${color}" stroke-width="15" d="${TRAZOS}"/><path fill="${color}" d="${RELLENOS}"/></svg>\n`;
+
+if (process.argv[2] === 'comprobar') {
+  const { data: a, info } = await sharp(process.argv[3]).extractChannel(2).raw().toBuffer({ resolveWithObject: true });
+  const lienzo = `<svg xmlns="http://www.w3.org/2000/svg" width="${info.width}" height="${info.height}" viewBox="0 0 ${info.width} ${info.height}"><rect width="100%" height="100%" fill="#f7f7f7"/><path fill="none" stroke="${CLARO}" stroke-width="15" d="${TRAZOS}"/><path fill="${CLARO}" d="${RELLENOS}"/></svg>`;
+  const b = await sharp(Buffer.from(lienzo)).removeAlpha().extractChannel(2).raw().toBuffer();
+  let y = 0, o = 0, lejos = 0;
+  for (let i = 0; i < a.length; i++) {
+    const p = a[i] < 173, q = b[i] < 173;
+    if (p && q) y++;
+    if (p || q) o++;
+    if (Math.abs(a[i] - b[i]) > 110) lejos++;
   }
+  console.log(`Coincidencia ${((100 * y) / o).toFixed(2)} % · píxeles muy distintos: ${lejos}`);
+} else {
+  writeFileSync(join(root, 'public/brand/jcg-logo.svg'), svg(CLARO));
+  writeFileSync(join(root, 'public/brand/jcg-logo-oscuro.svg'), svg(OSCURO));
+  writeFileSync(join(root, 'src/data/logo.json'), JSON.stringify({ viewBox: VB, w: 1597, h: 970, trazos: TRAZOS, rellenos: RELLENOS }, null, 2) + '\n');
+  console.log('Logo → public/brand/jcg-logo.svg, jcg-logo-oscuro.svg y src/data/logo.json');
 }
-const recorte = { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
-const base = sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extract(recorte);
-const buf = await base.png().toBuffer();
-
-for (const w of [480, 960]) {
-  const img = sharp(buf).resize({ width: Math.min(w, recorte.width) });
-  await img.clone().png({ compressionLevel: 9, palette: false }).toFile(join(OUT, `jcg-logo-claro-${w}.png`));
-  await img.clone().webp({ quality: 92, alphaQuality: 100 }).toFile(join(OUT, `jcg-logo-claro-${w}.webp`));
-}
-console.log(`Logo ${recorte.width}×${recorte.height} (tinta ${min}) → public/brand/jcg-logo-claro-*`);

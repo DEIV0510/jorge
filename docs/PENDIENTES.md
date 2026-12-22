@@ -12,9 +12,12 @@ Lo que el brief marca «a verificar» **no está publicado**. Cuando se confirme
 - [ ] **Best CEO Awards 2026 (finalista)**: falta el enlace oficial o la comunicación de la organización.
 - [ ] **Participación en C.I. FAMAR**: la web dice «participación accionaria del grupo», sin porcentaje y sin llamarla filial controlada (regla del brief). Confirmar que esa redacción es correcta.
 
+- [ ] **Año en que asumió el liderazgo**: el brief y la web dicen **2009**; en la descripción del pódcast de Visionariox dice **2008**. Confirmar cuál es.
+- [ ] **Subtítulos de los dos videos** (`public/video/*.vtt`): salieron de una transcripción automática. Leerlos una vez y corregir si alguna palabra no coincide.
+
 ## Material que falta
 
-- [ ] **Retrato ejecutivo reciente** (vertical, buena luz). Hoy se usa la foto de la web anterior.
+- [x] **Retrato ejecutivo reciente**: recibido el 22-dic-2026 (Milán, planta, reunión, cosecha y ferias).
 - [ ] **Correo para el formulario**: en WordPress → Ajustes → Web Jorge Camilo Gnecco → «Correo que recibe el formulario». Si se deja vacío, llega al correo de administración de WordPress.
 - [ ] **Facebook**: la web anterior enlazaba facebook.com/jorgecamilogneccoespinosa. No se incluyó porque no se pudo comprobar que la cuenta siga activa y sea oficial.
 - [ ] **Analítica (GA4) y Search Console**: la web anterior no tenía analítica. Si se activa GA4, hace falta aviso de cookies y actualizar la política de privacidad y la CSP.

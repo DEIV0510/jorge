@@ -1,11 +1,12 @@
-// Optimiza las fotografías de la web: el retrato y la foto del premio de 2017 vienen de la
-// web anterior (jorgecamilognecco.com); las de plantas, cultivo y equipos son de Morano Gruppo.
+// Optimiza las fotografías de la web: las de Jorge Camilo Gnecco son las que envió en
+// diciembre de 2026 (más la del premio de 2017, de la web anterior, que se conserva); las de
+// plantas, cultivo y equipos son de Morano Gruppo.
 // Todas en Desktop\MATERIAL-CLIENTES. Cambia formato y tamaño; si la foto trae un recorte
 // [izquierda, arriba, ancho, alto] en fracciones, la encuadra. No retoca.
 // Salida: public/img/<nombre>-<ancho>.{avif,webp,jpg} + src/data/images.json.
 //
 // Uso: npm run images              (todas)
-//      ONLY=retrato npm run images (solo esas; conserva el resto del manifiesto)
+//      ONLY=jorge-milan npm run images (solo esas; conserva el resto del manifiesto)
 import sharp from 'sharp';
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -23,10 +24,22 @@ mkdirSync(OUT, { recursive: true });
 const hash = (buf) => createHash('md5').update(buf).digest('hex').slice(0, 8);
 
 const JCG = 'jorge-camilo-gnecco/web-actual/';
+const N26 = 'jorge-camilo-gnecco/fotos-2026-12-22/';
 const MG = 'morano-gruppo/web-actual/';
 const PHOTOS = {
-  // Web anterior
-  retrato: [JCG + 'IMG_5993-1-Recuperado.jpg', 'retrato'],
+  // Jorge Camilo Gnecco, 22-dic-2026. Recorte: [izquierda, arriba, ancho, alto] en fracciones
+  'jorge-milan': [N26 + 'milan.jpeg', 'retrato', [0.2, 0.3225, 0.513, 0.327]], // Making Cosmetics / in-Vitality, Milán
+  'jorge-reunion': [N26 + 'reunion.jpeg', 'retrato', [0.278, 0.2375, 0.711, 0.5]],
+  'jorge-reunion-ancha': [N26 + 'reunion.jpeg', 'foto', [0, 0.3, 1, 0.3164]], // 16:9
+  'jorge-fruto': [N26 + 'fruto.jpeg', 'retrato'],
+  'jorge-planta': [N26 + 'planta.jpeg', 'retrato'],
+  'jorge-cosecha': [N26 + 'cosecha.jpeg', 'retrato'],
+  'feria-londres': [N26 + 'food-matters.jpeg', 'foto', [0.144, 0.167, 0.756, 0.7087]],
+  'feria-expojabon': [N26 + 'expojabon.jpeg', 'foto', [0.027, 0, 0.924, 0.8663]],
+  'feria-milan': [N26 + 'milan.jpeg', 'foto', [0.067, 0.325, 0.756, 0.5315]],
+  'video-planta': [N26 + 'poster-planta.jpg', 'foto'],
+  'video-expojabon': [N26 + 'poster-expojabon.jpg', 'foto'],
+  // Web anterior: la foto del premio se queda (pedido del cliente)
   'premio-2017': [JCG + 'jorge-camilo-gnecco-fondo-web-inicio.jpg', 'foto'], // The Arch of Europe, Fráncfort 2017
   // Morano Gruppo
   'planta-tanques': [MG + '2026_10_Morano-Gruppo-scaled.jpeg', 'grande'],

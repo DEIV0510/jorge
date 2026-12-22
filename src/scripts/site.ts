@@ -58,6 +58,42 @@ if ('IntersectionObserver' in window) {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
+/* ── Pódcast: el reproductor de YouTube se crea al pulsar ── */
+const pausarClips = (menos?: HTMLVideoElement) =>
+  document.querySelectorAll<HTMLVideoElement>('[data-clip] video').forEach((v) => v !== menos && v.pause());
+document.querySelectorAll<HTMLElement>('[data-yt]').forEach((caja) => {
+  caja.querySelector('[data-yt-play]')?.addEventListener('click', (e) => {
+    const m = e as MouseEvent;
+    if (m.ctrlKey || m.metaKey || m.shiftKey) return; // abrir en otra pestaña
+    e.preventDefault();
+    pausarClips();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${caja.dataset.yt}?autoplay=1&rel=0`;
+    f.title = caja.dataset.ytTitle ?? 'YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    caja.replaceChildren(f);
+    f.focus();
+  });
+});
+
+/* ── Videos propios: portada con botón; suena uno a la vez ── */
+document.querySelectorAll<HTMLElement>('[data-clip]').forEach((caja) => {
+  const v = caja.querySelector('video');
+  if (!v) return;
+  caja.querySelector('[data-clip-play]')?.addEventListener('click', () => {
+    caja.classList.add('is-playing');
+    v.focus();
+    v.play().catch(() => {}); // si el navegador lo bloquea, quedan los controles
+  });
+  v.addEventListener('play', () => pausarClips(v));
+  v.addEventListener('ended', () => {
+    v.currentTime = 0;
+    if (!document.fullscreenElement) caja.classList.remove('is-playing');
+  });
+});
+
 /* ── Trayectoria: abre el hito del enlace (#2009…) y «desplegar todo» ── */
 const hitos = [...document.querySelectorAll<HTMLDetailsElement>('.milestone')];
 if (hitos.length) {

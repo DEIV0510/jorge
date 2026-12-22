@@ -5,6 +5,7 @@ import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import { HITOS, META } from '../data/contenido.ts';
+import { FERIAS } from '../data/videos.ts';
 import { ROTULO, RUTAS, UI, ruta, type Lang } from '../lib/site.ts';
 import images from '../data/images.json';
 
@@ -88,6 +89,27 @@ const es = lang === 'es';
           ))
         }
       </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="ferias" aria-labelledby="ferias-titulo">
+    <div class="wrap">
+      <h2 id="ferias-titulo" class="t-xl reveal">{es ? 'Ferias y congresos en 2026' : 'Trade fairs and congresses in 2026'}</h2>
+      <ul class="fairs" role="list">
+        {
+          FERIAS.map((f, i) => (
+            <li class="reveal" data-delay={i * 90}>
+              <figure>
+                <Picture name={f.foto} alt={`Jorge Camilo Gnecco Espinosa, ${f.nombre[lang]}`} sizes="(min-width: 760px) 390px, 78vw" class="img-reveal" />
+                <figcaption>
+                  <span class="fairs__when">{f.cuando[lang]}</span>
+                  <span class="fairs__name">{f.nombre[lang]}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

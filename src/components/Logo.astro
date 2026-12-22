@@ -1,26 +1,27 @@
 ---
-// Logo de la web anterior («Jorge Camilo Gnecco — Organización Morano»), en claro y
-// con fondo transparente (npm run logo). El tamaño lo decide la clase de CSS.
-import { LOGO } from '../lib/site.ts';
+// Logo «JORGE CAMILO GNECCO» en vector y en línea (npm run logo). Toma el color del texto:
+// dorado claro sobre azul noche (el tono que entregó el cliente). El tamaño lo da el CSS.
+import logo from '../data/logo.json';
 
 interface Props {
   class?: string;
+  /** Vacío cuando el enlace que lo contiene ya tiene nombre. */
   alt?: string;
-  priority?: boolean;
 }
-const { class: cls, alt = LOGO.alt, priority = false } = Astro.props;
+const { class: cls, alt = '' } = Astro.props;
 ---
 
-<picture class={cls}>
-  <source type="image/webp" srcset="/brand/jcg-logo-claro-480.webp 480w, /brand/jcg-logo-claro-960.webp 916w" sizes="(min-width: 900px) 320px, 240px" />
-  <img
-    src="/brand/jcg-logo-claro-480.png"
-    srcset="/brand/jcg-logo-claro-480.png 480w, /brand/jcg-logo-claro-960.png 916w"
-    sizes="(min-width: 900px) 320px, 240px"
-    width={LOGO.w}
-    height={LOGO.h}
-    alt={alt}
-    loading={priority ? 'eager' : 'lazy'}
-    decoding="async"
-  />
-</picture>
+<svg
+  class={cls}
+  viewBox={logo.viewBox}
+  width={logo.w}
+  height={logo.h}
+  role={alt ? 'img' : undefined}
+  aria-label={alt || undefined}
+  aria-hidden={alt ? undefined : 'true'}
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path fill="none" stroke="currentColor" stroke-width="15" d={logo.trazos}></path>
+  <path fill="currentColor" d={logo.rellenos}></path>
+</svg>

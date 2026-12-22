@@ -1,13 +1,110 @@
 {
-  "retrato": {
-    "width": 1600,
-    "height": 2400,
+  "jorge-milan": {
+    "width": 1200,
+    "height": 1360,
     "widths": [
       480,
       800,
       1200
     ],
-    "v": "c5ed5718"
+    "v": "3335f27d"
+  },
+  "jorge-reunion": {
+    "width": 1612,
+    "height": 2016,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "v": "6e15391d"
+  },
+  "jorge-reunion-ancha": {
+    "width": 2268,
+    "height": 1275,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "6e15391d"
+  },
+  "jorge-fruto": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "v": "bdc7b2db"
+  },
+  "jorge-planta": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "v": "c2378e3e"
+  },
+  "jorge-cosecha": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "v": "d3281038"
+  },
+  "feria-londres": {
+    "width": 725,
+    "height": 907,
+    "widths": [
+      480,
+      725
+    ],
+    "v": "588e9faa"
+  },
+  "feria-expojabon": {
+    "width": 1108,
+    "height": 1386,
+    "widths": [
+      480,
+      800,
+      1108
+    ],
+    "v": "29922a33"
+  },
+  "feria-milan": {
+    "width": 1769,
+    "height": 2211,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "3335f27d"
+  },
+  "video-planta": {
+    "width": 576,
+    "height": 1024,
+    "widths": [
+      480,
+      576
+    ],
+    "v": "d087f2ba"
+  },
+  "video-expojabon": {
+    "width": 576,
+    "height": 1024,
+    "widths": [
+      480,
+      576
+    ],
+    "v": "f784b100"
   },
   "premio-2017": {
     "width": 1600,

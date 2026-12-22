@@ -7,7 +7,9 @@ Morano Gruppo. Construida según el *Brief Maestro Web 2026*.
 - Páginas: Inicio, Sobre mí, Trayectoria (línea de tiempo con fuentes), Empresas e
   inversiones, Visión y pensamiento (artículos), Prensa y reconocimientos, Contacto y
   Política de privacidad.
-- Sin cookies, sin analítica y sin recursos de terceros. CSP estricta con huellas.
+- Sin cookies ni analítica. CSP estricta con huellas; la única excepción es el reproductor de YouTube del pódcast, que se carga solo al pulsar reproducir.
+- Logo en vector: `scripts/build-logo.mjs` → `public/brand/jcg-logo*.svg` y `src/data/logo.json`.
+- Videos propios en `public/video/` con subtítulos ES/EN (`.vtt`); sus datos y los del pódcast, en `src/data/videos.ts`.
 - Fuentes propias: Cormorant Garamond 300 y Jost 300 (licencia OFL).
 
 ## Contenido
@@ -23,6 +25,7 @@ Lo que el brief marca «a verificar» está en `docs/PENDIENTES.md` y **no** se 
 
 ```
 npm install
+npm run logo     # logo en vector
 npm run images   # fotos → public/img (AVIF/WebP/JPG) y src/data/images.json
 npm run dev      # http://localhost:4321
 npm run check    # tipos

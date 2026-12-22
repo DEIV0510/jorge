@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import PrensaCard from '../components/PrensaCard.astro';
+import Podcast from '../components/Podcast.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import { META, RECONOCIMIENTOS } from '../data/contenido.ts';
 import { PRENSA, TEMAS, type Tema } from '../data/prensa.ts';
@@ -22,19 +23,19 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
 
 <Base lang={lang} title={META.prensa.title[lang]} description={META.prensa.description[lang]} alternas={RUTAS.prensa} migas={[{ nombre: ROTULO.prensa[lang], url: ruta(lang, 'prensa') }]}>
   <PageHead
-    foto="oleo-planta"
+    foto="feria-expojabon"
     lang={lang}
     migas={[{ nombre: ROTULO.prensa[lang] }]}
     eyebrow={es ? 'Prensa y reconocimientos' : 'Press and recognitions'}
     titulo={es ? 'Entrevistas, publicaciones y distinciones.' : 'Interviews, articles and distinctions.'}
     lead={es
-      ? 'Publicaciones enlazadas a su fuente original, apariciones en radio y televisión, y reconocimientos diferenciados según quién los otorga y a quién.'
-      : 'Articles linked to their original source, radio and TV appearances, and recognitions identified by who granted them and to whom.'}
+      ? 'Publicaciones enlazadas a su fuente original, apariciones en radio, televisión y pódcast, y reconocimientos diferenciados según quién los otorga y a quién.'
+      : 'Articles linked to their original source, radio, TV and podcast appearances, and recognitions identified by who granted them and to whom.'}
   >
     <nav class="jump" aria-label={es ? 'Secciones' : 'Sections'}>
       <ul role="list">
         <li><a href="#publicaciones">{es ? 'Publicaciones' : 'Articles'} <span>{String(escritas.length).padStart(2, '0')}</span></a></li>
-        <li><a href="#radio-y-television">{es ? 'Radio y televisión' : 'Radio and TV'} <span>{String(radioTv.length).padStart(2, '0')}</span></a></li>
+        <li><a href="#radio-y-television">{es ? 'Radio, TV y pódcast' : 'Radio, TV and podcast'} <span>{String(radioTv.length).padStart(2, '0')}</span></a></li>
         <li><a href="#reconocimientos">{es ? 'Reconocimientos' : 'Recognitions'} <span>{String(RECONOCIMIENTOS.length).padStart(2, '0')}</span></a></li>
       </ul>
     </nav>
@@ -64,11 +65,12 @@ const temas = (Object.keys(TEMAS) as Tema[]).filter((t) => escritas.some((p) => 
       <div class="section__head">
         <div>
           <p class="eyebrow">{es ? 'Apariciones' : 'Appearances'}</p>
-          <h2 id="rtv-titulo" class="t-xl">{es ? 'Radio y televisión' : 'Radio and television'}</h2>
+          <h2 id="rtv-titulo" class="t-xl">{es ? 'Radio, televisión y pódcast' : 'Radio, television and podcast'}</h2>
         </div>
       </div>
-      <div class="press-grid press-grid--two">
-        {radioTv.map((p) => <PrensaCard lang={lang} p={p} />)}
+      <Podcast lang={lang} />
+      <div class="press-grid press-grid--two press-grid--sep">
+        {radioTv.filter((p) => p.formato !== 'podcast').map((p) => <PrensaCard lang={lang} p={p} />)}
       </div>
     </div>
   </section>

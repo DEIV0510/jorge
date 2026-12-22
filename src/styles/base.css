@@ -51,7 +51,7 @@
   --piedra-claro: #b3ada2; /* texto secundario sobre noche (≥ 7:1) */
   --linea: #ddd6c8;
   --linea-osc: rgba(244, 239, 230, 0.16);
-  --oro: #b9925a; /* acento sobre noche */
+  --oro: #d0ab63; /* dorado del logo: acento sobre noche (≥ 8:1) */
   --oro-osc: #85622d; /* acento legible sobre claro */
   --serif: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;

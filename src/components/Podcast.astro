@@ -1,0 +1,35 @@
+---
+// Pódcast de YouTube sin cargar nada de YouTube hasta que se pulsa reproducir.
+// Sin JavaScript, el enlace abre el episodio en YouTube.
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import { PODCAST } from '../data/videos.ts';
+import { UI, fecha, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<article class="podcast reveal">
+  <div class="podcast__media" data-yt={PODCAST.yt} data-yt-title={`${PODCAST.medio}: ${PODCAST.titulo[lang]}`}>
+    <a class="play-cover" href={PODCAST.url} rel="noopener" target="_blank" data-yt-play>
+      <Picture name="jorge-reunion-ancha" alt="" sizes="(min-width: 1000px) 740px, 100vw" />
+      <span class="play-btn"><Icon name="play" size={26} /></span>
+      <span class="play-tag">{es ? 'Pódcast' : 'Podcast'} · {PODCAST.duracion}</span>
+      <span class="visually-hidden">{es ? 'Reproducir el episodio' : 'Play the episode'}: {PODCAST.titulo[lang]}</span>
+    </a>
+  </div>
+  <p class="press__meta">
+    <span class="press__medio">{PODCAST.medio}</span>
+    <time datetime={PODCAST.fecha}>{fecha(PODCAST.fecha, lang)}</time>
+  </p>
+  <h3 class="podcast__title">{PODCAST.titulo[lang]}</h3>
+  <p class="podcast__text">{PODCAST.resumen[lang]}</p>
+  <a class="link-arrow" href={PODCAST.url} rel="noopener" target="_blank">
+    {es ? 'Ver en YouTube' : 'Watch on YouTube'} <Icon name="arrow-up-right" size={14} />
+    <span class="visually-hidden">{UI.nuevaVentana[lang]}</span>
+  </a>
+</article>

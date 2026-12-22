@@ -10,3 +10,7 @@ Thumbs.db
 .vscode/
 .idea/
 dist-wp/
+
+# Material del cliente (los originales están en MATERIAL-CLIENTES)
+nuevasfotos/
+*.zip

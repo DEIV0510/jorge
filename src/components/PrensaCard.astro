@@ -12,9 +12,9 @@ interface Props {
   compacta?: boolean;
 }
 const { lang, p, compacta = false } = Astro.props;
-const verbo = p.formato === 'audio' ? UI.escuchar[lang] : p.formato === 'video' ? UI.ver[lang] : UI.leer[lang];
+const verbo = p.formato === 'audio' ? UI.escuchar[lang] : p.formato ? UI.ver[lang] : UI.leer[lang];
 const donde = p.plataforma ?? p.medio;
-const formato = p.formato === 'audio' ? (lang === 'es' ? 'Pódcast' : 'Podcast') : p.formato === 'video' ? 'Video' : null;
+const formato = p.formato === 'audio' || p.formato === 'podcast' ? (lang === 'es' ? 'Pódcast' : 'Podcast') : p.formato === 'video' ? 'Video' : null;
 ---
 
 <article class:list={['press', { 'press--compacta': compacta }]} data-temas={p.temas.join(' ')}>

@@ -22,13 +22,15 @@
   margin-right: auto;
   text-decoration: none;
 }
-.brand__logo img {
+.brand__logo {
+  display: block;
   width: auto;
   height: 52px;
+  color: var(--oro);
 }
 @media (max-width: 600px) {
-  .brand__logo img {
-    height: 42px;
+  .brand__logo {
+    height: 46px;
   }
 }
 .site-nav ul {
@@ -937,6 +939,266 @@
   border-color: var(--oro-osc);
 }
 
+/* Pódcast y videos: portada propia encima; el reproductor llega al pulsar */
+.media-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(28px, 3.4vw, 48px);
+  align-items: start;
+}
+.play-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--noche);
+  color: var(--crema);
+  cursor: pointer;
+}
+.play-cover picture,
+.play-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.play-cover img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.play-cover:hover img {
+  transform: scale(1.03);
+}
+.play-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(14, 23, 38, 0.62) 0%, rgba(14, 23, 38, 0.08) 45%);
+}
+.play-cover:focus-visible {
+  outline: 2px solid var(--oro-osc);
+  outline-offset: 3px;
+}
+.play-btn {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  background: var(--noche);
+  color: var(--oro);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.play-btn--sm {
+  top: 76%; /* abajo, para no tapar la cara */
+  width: 54px;
+  height: 54px;
+}
+.play-cover:hover .play-btn {
+  background: var(--oro);
+  color: var(--noche);
+}
+.play-tag {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 14px;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.podcast__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  background: var(--noche);
+}
+.podcast__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.podcast__title {
+  max-width: 26ch;
+  margin-top: 12px;
+  font: 300 clamp(28px, 2.7vw, 38px)/1.15 var(--serif);
+  color: var(--noche);
+  text-wrap: balance;
+}
+.podcast__text {
+  max-width: 56ch;
+  margin: 12px 0 18px;
+  color: var(--piedra);
+}
+.clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+.clip__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  background: var(--noche);
+}
+.clip__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clip__media .play-cover {
+  display: none;
+}
+.js .clip__media .play-cover {
+  display: block;
+}
+.js .clip__media.is-playing .play-cover {
+  display: none;
+}
+.clip .play-tag {
+  left: 14px;
+}
+.clip figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+.clip__title {
+  font: 400 21px/1.22 var(--serif);
+  color: var(--noche);
+  text-wrap: balance;
+}
+.clip__place {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--piedra);
+}
+@media (max-width: 1000px) {
+  .media-home {
+    grid-template-columns: 1fr;
+  }
+  .clips {
+    max-width: 620px;
+  }
+}
+@media (max-width: 600px) {
+  /* En el celular los videos se deslizan de lado, como las empresas */
+  .clips {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 68%;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .clips::-webkit-scrollbar {
+    display: none;
+  }
+  .clip {
+    scroll-snap-align: start;
+  }
+  .play-btn:not(.play-btn--sm) {
+    width: 62px;
+    height: 62px;
+  }
+}
+.press-grid--sep {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: clamp(36px, 4vw, 52px);
+  border-top: 1px solid var(--linea);
+}
+#radio-y-television .podcast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 60px);
+  align-content: center;
+}
+#radio-y-television .podcast__media {
+  grid-row: 1 / span 6;
+  margin-bottom: 0;
+}
+#radio-y-television .podcast > :not(.podcast__media) {
+  grid-column: 2;
+  justify-self: start;
+}
+#radio-y-television .podcast > .press__meta {
+  align-self: end;
+}
+@media (max-width: 860px) {
+  #radio-y-television .podcast {
+    display: block;
+  }
+  #radio-y-television .podcast__media {
+    margin-bottom: 20px;
+  }
+}
+
+/* Ferias y congresos */
+.fairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 36px);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.fairs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.fairs figcaption {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+.fairs__when {
+  font: 400 12px/1.5 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oro-osc);
+}
+.fairs__name {
+  max-width: 24ch;
+  font: 400 23px/1.22 var(--serif);
+  color: var(--noche);
+  text-wrap: balance;
+}
+@media (max-width: 759px) {
+  ul.fairs {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 340px);
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .fairs::-webkit-scrollbar {
+    display: none;
+  }
+  .fairs > li {
+    scroll-snap-align: start;
+  }
+}
+
 /* Prensa en la portada: una nota principal y tres recientes */
 .press-home {
   display: grid;
@@ -1117,9 +1379,12 @@
   gap: 40px;
   padding-bottom: 56px;
 }
-.site-footer__logo img {
-  width: 250px;
+.site-footer__logo {
+  display: block;
+  width: 190px;
   height: auto;
+  margin-bottom: 22px;
+  color: var(--oro);
 }
 .site-footer__role {
   margin-top: 10px;
@@ -1230,6 +1495,31 @@
   .page-head__img img {
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+  }
+}
+
+/* Encuadre de los retratos en los encabezados: la cara siempre completa */
+.page-head--jorge-planta .page-head__img img {
+  object-position: 50% 62%;
+}
+.page-head--jorge-fruto .page-head__img img {
+  object-position: 50% 30%;
+}
+.page-head--feria-expojabon .page-head__img img {
+  object-position: 50% 74%;
+}
+@media (max-width: 959px) {
+  .page-head--jorge-planta .page-head__img,
+  .page-head--jorge-fruto .page-head__img,
+  .page-head--feria-expojabon .page-head__img {
+    height: clamp(330px, 86vw, 520px);
+    margin-top: 28px;
+  }
+  .page-head--jorge-planta .page-head__img img,
+  .page-head--jorge-fruto .page-head__img img,
+  .page-head--feria-expojabon .page-head__img img {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
   }
 }
 

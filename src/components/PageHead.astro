@@ -16,7 +16,7 @@ interface Props {
 const { lang, migas, eyebrow, titulo, lead, foto } = Astro.props;
 ---
 
-<header class:list={['page-head', { 'page-head--foto': foto }]}>
+<header class:list={['page-head', { 'page-head--foto': foto }, foto && `page-head--${foto}`]}>
   <div class="wrap">
     <div class="page-head__text">
       <ol class="crumbs" role="list">

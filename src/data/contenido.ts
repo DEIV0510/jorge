@@ -420,7 +420,7 @@ export const HITOS: Hito[] = [
       },
     ],
     fuentes: [SEMANA],
-    foto: 'oleo-planta',
+    foto: 'jorge-cosecha',
     enlace: { pagina: 'empresas', texto: { es: 'Ver las empresas', en: 'See the companies' } },
   },
   {
@@ -453,7 +453,7 @@ export const HITOS: Hito[] = [
         url: 'https://www.agronegocios.co/agricultura/morano-gruppo-empezara-a-exportar-palma-a-la-india-y-explora-entrada-en-el-mercado-africano-4531926',
       },
     ],
-    foto: 'puerto',
+    foto: 'jorge-milan',
     enlace: { pagina: 'prensa', texto: { es: 'Ver prensa y entrevistas', en: 'See press and interviews' } },
   },
 ];
@@ -675,8 +675,8 @@ export const PRIVACIDAD: { titulo: L; texto: L[] }[] = [
     titulo: { es: 'Cookies', en: 'Cookies' },
     texto: [
       {
-        es: 'Este sitio no usa cookies ni herramientas de analítica o publicidad, y no carga recursos de terceros. Los enlaces a medios y redes sociales llevan a sitios con sus propias políticas.',
-        en: 'This site does not use cookies or analytics or advertising tools, and it does not load third-party resources. Links to media outlets and social networks lead to sites with their own policies.',
+        es: 'Este sitio no usa cookies ni herramientas de analítica o publicidad. El pódcast se reproduce con el reproductor de YouTube en modo de privacidad mejorada: su navegador solo se conecta con YouTube (Google) si pulsa reproducir, y desde ese momento se aplica la política de privacidad de Google. Los enlaces a medios y redes sociales llevan a sitios con sus propias políticas.',
+        en: 'This site does not use cookies or analytics or advertising tools. The podcast plays through YouTube’s privacy-enhanced player: your browser only connects to YouTube (Google) if you press play, and Google’s privacy policy applies from then on. Links to media outlets and social networks lead to sites with their own policies.',
       },
     ],
   },

@@ -13,7 +13,8 @@ export default defineConfig({
   vite: { build: { assetsInlineLimit: 0 } },
   // Política de seguridad de contenido (CSP): Astro la pone como <meta> en cada página,
   // con la huella de cada script en línea. Sirve igual en Vercel y en el plugin de WordPress.
-  // Solo se permite lo propio: la web no usa analítica, cookies ni recursos de terceros.
+  // Solo se permite lo propio (sin analítica ni cookies). Única excepción: el reproductor de
+  // YouTube del pódcast, que se crea cuando la persona pulsa reproducir.
   security: {
     csp: {
       algorithm: 'SHA-256',
@@ -23,7 +24,7 @@ export default defineConfig({
         "font-src 'self'",
         "media-src 'self'",
         "connect-src 'self'",
-        "frame-src 'self'",
+        'frame-src https://www.youtube-nocookie.com',
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

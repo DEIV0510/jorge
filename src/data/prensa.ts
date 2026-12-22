@@ -3,6 +3,7 @@
 // El resumen es propio (no se copia el texto del medio) y la foto es del grupo, no del medio.
 // Los enlaces de la web anterior que ya no existen no se publican (ver docs/PENDIENTES.md).
 import type { Txt } from '../lib/site.ts';
+import { PODCAST } from './videos.ts';
 
 export type Tema = 'saf' | 'internacional' | 'agroindustria' | 'liderazgo' | 'reconocimientos';
 
@@ -24,7 +25,7 @@ export type Publicacion = {
   temas: Tema[];
   url: string;
   foto: string;
-  formato?: 'audio' | 'video';
+  formato?: 'audio' | 'video' | 'podcast';
   plataforma?: string;
   duracion?: string;
   x?: string; // publicación del medio en X
@@ -237,6 +238,20 @@ export const PRENSA: Publicacion[] = [
     foto: 'equipo',
   },
   {
+    id: 'visionariox-podcast',
+    medio: 'Visionariox Pódcast',
+    fecha: '2026-09-02',
+    titulo: 'Jorge Camilo Gnecco, Morano Gruppo: reestructuró su empresa familiar y de vender local hoy exporta',
+    idioma: 'es',
+    resumen: PODCAST.resumen,
+    temas: ['liderazgo', 'internacional'],
+    url: PODCAST.url,
+    foto: 'jorge-reunion-ancha',
+    formato: 'podcast', // en la página de Prensa va con reproductor (Podcast.astro)
+    plataforma: 'YouTube',
+    duracion: PODCAST.duracion,
+  },
+  {
     id: 'opinion-caribe-orden-congreso',
     medio: 'Opinión Caribe',
     fecha: '2017-08-12',
@@ -248,7 +263,7 @@ export const PRENSA: Publicacion[] = [
     },
     temas: ['reconocimientos'],
     url: 'https://www.opinioncaribe.com/2017/08/12/senado-condecoro-al-empresario-samario-jorge-camilo-gnecco/',
-    foto: 'retrato',
+    foto: 'jorge-reunion',
   },
   {
     id: 'opinion-caribe-rompiendo-esquemas',

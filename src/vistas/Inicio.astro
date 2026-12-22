@@ -2,8 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
+import Podcast from '../components/Podcast.astro';
+import Clip from '../components/Clip.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import { CIFRAS, CONCEPTO, EMPRESAS, FILOSOFIA, HERO, HITOS, META } from '../data/contenido.ts';
+import { CLIPS } from '../data/videos.ts';
 import { MEDIOS, PRENSA } from '../data/prensa.ts';
 import { RUTAS, SITE, fecha, ruta, sinPunto, type Lang } from '../lib/site.ts';
 import images from '../data/images.json';
@@ -26,7 +29,7 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
 <Base lang={lang} title={META.inicio.title[lang]} description={META.inicio.description[lang]} alternas={RUTAS.inicio} ogType="profile">
   <!-- Portada: retrato a sangre a la derecha, nombre y cifras sobre azul noche -->
   <section class="hero" aria-labelledby="hero-nombre">
-    <Picture name="retrato" alt="Jorge Camilo Gnecco Espinosa" sizes="(min-width: 960px) 46vw, 100vw" class="hero__photo" priority />
+    <Picture name="jorge-milan" alt={es ? 'Jorge Camilo Gnecco Espinosa en la feria Making Cosmetics, Milán, 2026' : 'Jorge Camilo Gnecco Espinosa at the Making Cosmetics trade fair, Milan, 2026'} sizes="(min-width: 960px) 46vw, 100vw" class="hero__photo" priority />
     <div class="wrap hero__inner">
       <div class="hero__text">
         <p class="hero__kicker load-in" data-step="1">{HERO.subtitulo[lang][1]}</p>
@@ -151,11 +154,29 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
     </div>
   </section>
 
-  <!-- 04 · Prensa: una nota principal y tres recientes -->
+  <!-- 04 · Pódcast y videos -->
+  <section class="section section--tint" aria-labelledby="video-titulo">
+    <div class="wrap">
+      <div class="ed ed--head">
+        <p class="ed__index reveal"><span>04</span>{es ? 'Video y pódcast' : 'Video and podcast'}</p>
+        <div class="ed__body ed__body--row">
+          <h2 id="video-titulo" class="t-xl reveal">{es ? 'En primera persona' : 'In his own words'}</h2>
+        </div>
+      </div>
+      <div class="media-home">
+        <Podcast lang={lang} />
+        <div class="clips">
+          {CLIPS.map((c) => <Clip lang={lang} c={c} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Prensa: una nota principal y tres recientes -->
   <section class="section" aria-labelledby="prensa-titulo">
     <div class="wrap">
       <div class="ed ed--head">
-        <p class="ed__index reveal"><span>04</span>{es ? 'Prensa' : 'Press'}</p>
+        <p class="ed__index reveal"><span>05</span>{es ? 'Prensa' : 'Press'}</p>
         <div class="ed__body ed__body--row">
           <h2 id="prensa-titulo" class="t-xl reveal">{es ? 'En los medios' : 'In the media'}</h2>
           <a class="link-arrow reveal" href={ruta(lang, 'prensa')}>{HERO.ctaPrensa[lang]} <Icon name="arrow" /></a>
@@ -205,7 +226,7 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
 
   <!-- Filosofía -->
   <section class="quote" aria-labelledby="quote-titulo">
-    <Picture name="cosecha-racimo" alt="" sizes="(min-width: 960px) 42vw, 100vw" class="quote__img img-reveal" />
+    <Picture name="jorge-fruto" alt={es ? 'Jorge Camilo Gnecco Espinosa con un fruto de palma de aceite' : 'Jorge Camilo Gnecco Espinosa holding an oil palm fruit'} sizes="(min-width: 960px) 42vw, 100vw" class="quote__img img-reveal" />
     <div class="quote__body">
       <p class="quote__mark reveal" aria-hidden="true">“</p>
       <h2 id="quote-titulo" class="quote__title reveal">{FILOSOFIA.titulo[lang]}</h2>
