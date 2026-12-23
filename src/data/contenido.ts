@@ -93,10 +93,11 @@ export const HERO = {
   ctaPrensa: { es: 'Prensa y entrevistas', en: 'Press and interviews' },
 };
 
-/** Cifras de la portada: todas salen del brief (no hay facturación ni datos reservados). */
+/** Cifras de la portada: salen del brief (no hay facturación ni datos reservados).
+ *  El brief decía 2009 como inicio de su liderazgo; el cliente confirmó 2008 (23-dic-2026). */
 export const CIFRAS: { valor: string; texto: L; corto: L }[] = [
   { valor: '1988', texto: { es: 'Origen de la historia empresarial de Morano Gruppo', en: 'Beginning of Morano Gruppo’s business history' }, corto: { es: 'Origen de Morano Gruppo', en: 'Origins of Morano Gruppo' } },
-  { valor: '2009', texto: { es: 'Inicio de su liderazgo ejecutivo en el grupo', en: 'Start of his executive leadership in the group' }, corto: { es: 'Inicio de su liderazgo ejecutivo', en: 'Start of his executive leadership' } },
+  { valor: '2008', texto: { es: 'Inicio de su liderazgo ejecutivo en el grupo', en: 'Start of his executive leadership in the group' }, corto: { es: 'Inicio de su liderazgo ejecutivo', en: 'Start of his executive leadership' } },
   { valor: '3', texto: { es: 'Países con presencia comercial: Colombia, España y Estados Unidos', en: 'Countries with a commercial presence: Colombia, Spain and the United States' }, corto: { es: 'Países con presencia comercial', en: 'Countries with a commercial presence' } },
   { valor: '5', texto: { es: 'Eslabones de la cadena de la palma: producción, extracción, refinación, envasado y comercialización', en: 'Links in the palm value chain: production, extraction, refining, packaging and marketing' }, corto: { es: 'Eslabones de la cadena de la palma', en: 'Links in the palm value chain' } },
 ];
@@ -108,13 +109,13 @@ export const BIO = {
   },
   extendida: {
     es: [
-      'Jorge Camilo Gnecco Espinosa es un empresario colombiano nacido en Santa Marta, Magdalena. Desde 2009 ha desarrollado funciones de liderazgo ejecutivo en Morano Gruppo, participando en la evolución y diversificación de sus actividades empresariales.',
+      'Jorge Camilo Gnecco Espinosa es un empresario colombiano nacido en Santa Marta, Magdalena. Desde 2008 ha desarrollado funciones de liderazgo ejecutivo en Morano Gruppo, participando en la evolución y diversificación de sus actividades empresariales.',
       'Su experiencia abarca iniciativas vinculadas con construcción, materiales y desarrollo inmobiliario, así como la transformación hacia un modelo agroindustrial integrado. Actualmente, la estrategia del grupo comprende eslabones de producción, extracción, refinación, envasado y comercialización internacional de aceites, grasas y derivados de palma, a través de empresas y participaciones con funciones diferenciadas.',
       'La expansión comercial hacia España y Estados Unidos refleja una visión orientada a conectar capacidades productivas colombianas con mercados globales. Su actividad empresarial combina negociación internacional, desarrollo de alianzas, inversiones y dirección de operaciones.',
       'En su visión, Colombia debe ampliar su capacidad de transformar materias primas en productos con mayor valor agregado y aprovechar oportunidades asociadas con alimentos, ingredientes industriales, oleoquímica y transición energética. Su filosofía de gestión se apoya en disciplina, adaptación, competitividad y construcción de relaciones de largo plazo.',
     ],
     en: [
-      'Jorge Camilo Gnecco Espinosa is a Colombian entrepreneur born in Santa Marta, Magdalena. Since 2009 he has held executive leadership roles at Morano Gruppo, taking part in the evolution and diversification of its business activities.',
+      'Jorge Camilo Gnecco Espinosa is a Colombian entrepreneur born in Santa Marta, Magdalena. Since 2008 he has held executive leadership roles at Morano Gruppo, taking part in the evolution and diversification of its business activities.',
       'His experience covers initiatives in construction, building materials and real estate development, as well as the transformation towards an integrated agro-industrial model. Today the group’s strategy spans the production, extraction, refining, packaging and international marketing of palm oils, fats and derivatives, through companies and holdings with distinct roles.',
       'The commercial expansion into Spain and the United States reflects a vision aimed at connecting Colombian productive capacity with global markets. His business activity combines international negotiation, partnership development, investment and operations management.',
       'In his view, Colombia must expand its capacity to turn raw materials into higher value-added products and seize opportunities in food, industrial ingredients, oleochemicals and the energy transition. His management philosophy rests on discipline, adaptability, competitiveness and long-term relationships.',
@@ -123,7 +124,7 @@ export const BIO = {
   datos: [
     { k: { es: 'Origen', en: 'Born in' }, v: { es: 'Santa Marta, Magdalena (Colombia)', en: 'Santa Marta, Magdalena (Colombia)' } },
     { k: { es: 'Cargo', en: 'Position' }, v: { es: 'Presidente Ejecutivo de Morano Gruppo', en: 'Executive President of Morano Gruppo' } },
-    { k: { es: 'Liderazgo ejecutivo', en: 'Executive leadership' }, v: { es: 'Desde 2009', en: 'Since 2009' } },
+    { k: { es: 'Liderazgo ejecutivo', en: 'Executive leadership' }, v: { es: 'Desde 2008', en: 'Since 2008' } },
     { k: { es: 'Presencia comercial', en: 'Commercial presence' }, v: { es: 'Colombia, España y Estados Unidos', en: 'Colombia, Spain and the United States' } },
   ],
 };
@@ -139,7 +140,7 @@ export const FILOSOFIA = {
 export const EXPERIENCIA: { titulo: L; texto: L }[] = [
   {
     titulo: { es: 'Dirección ejecutiva', en: 'Executive leadership' },
-    texto: { es: 'Liderazgo ejecutivo en Morano Gruppo desde 2009; hoy, Presidente Ejecutivo.', en: 'Executive leadership at Morano Gruppo since 2009; currently Executive President.' },
+    texto: { es: 'Liderazgo ejecutivo en Morano Gruppo desde 2008; hoy, Presidente Ejecutivo.', en: 'Executive leadership at Morano Gruppo since 2008; currently Executive President.' },
   },
   {
     titulo: { es: 'Diversificación de inversiones', en: 'Investment diversification' },
@@ -352,7 +353,7 @@ export const HITOS: Hito[] = [
   },
   {
     id: 'liderazgo',
-    fecha: { es: '2009', en: '2009' },
+    fecha: { es: '2008', en: '2008' },
     titulo: { es: 'Liderazgo ejecutivo', en: 'Executive leadership' },
     resumen: {
       es: 'Inicia su etapa de liderazgo ejecutivo en Morano Gruppo, organización de la que hoy es Presidente Ejecutivo.',

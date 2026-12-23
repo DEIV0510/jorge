@@ -897,6 +897,11 @@
   }
 }
 
+/* Foto más alta que las demás, para que se vea la medalla completa */
+.press--alta .press__media img {
+  aspect-ratio: 12 / 11;
+}
+
 /* Prensa: lista (página de prensa) */
 .press-list {
   display: grid;
@@ -911,6 +916,9 @@
 }
 .press-list .press[hidden] {
   display: none;
+}
+.press-list .press__media {
+  align-self: start; /* sin bloque vacío debajo de la foto cuando el texto es más alto */
 }
 .press-list .press__body {
   padding-top: 0;
@@ -935,6 +943,12 @@
   }
   .press-list .press__temas {
     display: none;
+  }
+  .press-list .press__links .link-arrow {
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
   }
 }
 .filters {
@@ -968,7 +982,7 @@
 /* Pódcast y videos: portada propia encima; el reproductor llega al pulsar */
 .media-home {
   display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); /* videos anchos: los subtítulos se tienen que leer */
   gap: clamp(28px, 3.4vw, 48px);
   align-items: start;
 }
@@ -1091,6 +1105,15 @@
   height: 100%;
   object-fit: contain;
 }
+/* Subtítulos: frases cortas en public/video/*.vtt (máx. 28 caracteres por línea) */
+.clip__media video::cue {
+  font: 400 clamp(14px, 1.18vw, 17px) / 1.4 var(--sans);
+  background: rgba(14, 23, 38, 0.86);
+  color: #fff;
+}
+.clip__media video:fullscreen::cue {
+  font-size: 2.7vh;
+}
 .clip__media .play-cover {
   display: none;
 }
@@ -1125,13 +1148,16 @@
   .clips {
     max-width: 620px;
   }
+  .clip__media video::cue {
+    font-size: 16px;
+  }
 }
 @media (max-width: 600px) {
   /* En el celular los videos se deslizan de lado, como las empresas */
   .clips {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 68%;
+    grid-auto-columns: 76%;
     margin-inline: calc(var(--pad) * -1);
     padding-inline: var(--pad);
     overflow-x: auto;

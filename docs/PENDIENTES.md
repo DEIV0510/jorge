@@ -12,8 +12,8 @@ Lo que el brief marca «a verificar» **no está publicado**. Cuando se confirme
 - [ ] **Best CEO Awards 2026 (finalista)**: falta el enlace oficial o la comunicación de la organización.
 - [ ] **Participación en C.I. FAMAR**: la web dice «participación accionaria del grupo», sin porcentaje y sin llamarla filial controlada (regla del brief). Confirmar que esa redacción es correcta.
 
-- [ ] **Año en que asumió el liderazgo**: el brief y la web dicen **2009**; en la descripción del pódcast de Visionariox dice **2008**. Confirmar cuál es.
-- [ ] **Subtítulos de los dos videos** (`public/video/*.vtt`): salieron de una transcripción automática. Leerlos una vez y corregir si alguna palabra no coincide.
+- [x] **Año en que asumió el liderazgo**: **2008**, confirmado por el cliente el 23-dic-2026 (el brief decía 2009). Conviene corregirlo también en el brief, LinkedIn y notas de prensa futuras.
+- [x] **Subtítulos de los dos videos** (`public/video/*.vtt`): rehechos el 23-dic-2026 palabra por palabra y con los tiempos exactos. En el de Expojabón, las primeras dos palabras del audio llegan cortadas y por eso empieza con «…».
 
 - [ ] **El Tesoro**: la ficha usa los textos de aceiteeltesoro.com y la foto del bidón Chef de 20 litros. Confirmar que la geografía («Colombia») es la que quieren mostrar.
 

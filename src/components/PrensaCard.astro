@@ -17,7 +17,7 @@ const donde = p.plataforma ?? p.medio;
 const formato = p.formato === 'audio' || p.formato === 'podcast' ? (lang === 'es' ? 'Pódcast' : 'Podcast') : p.formato === 'video' ? 'Video' : null;
 ---
 
-<article class:list={['press', { 'press--compacta': compacta }]} data-temas={p.temas.join(' ')}>
+<article class:list={['press', { 'press--compacta': compacta, 'press--alta': p.foto === 'orden-congreso' }]} data-temas={p.temas.join(' ')}>
   <a class="press__media" href={p.url} rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
     <Picture name={p.foto as keyof typeof images} alt="" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 120px" />
     {formato && <span class="press__badge"><Icon name="play" size={12} />{formato}{p.duracion ? ` · ${p.duracion}` : ''}</span>}

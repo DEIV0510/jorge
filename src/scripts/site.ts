@@ -94,7 +94,7 @@ document.querySelectorAll<HTMLElement>('[data-clip]').forEach((caja) => {
   });
 });
 
-/* ── Trayectoria: abre el hito del enlace (#2009…) y «desplegar todo» ── */
+/* ── Trayectoria: abre el hito del enlace (#2008…) y «desplegar todo» ── */
 const hitos = [...document.querySelectorAll<HTMLDetailsElement>('.milestone')];
 if (hitos.length) {
   const abrirHash = () => {
