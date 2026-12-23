@@ -54,7 +54,7 @@ const etiquetas = {
             </figure>
             <div class="company__body">
               {e.logo ? (
-                <img class:list={['company__logo', { 'company__logo--v': e.id === 'morano-gruppo' }]} src={e.logo.src} width={e.logo.w} height={e.logo.h} alt="" loading="lazy" />
+                <img class:list={['company__logo', { 'company__logo--v': e.id === 'morano-gruppo', 'company__logo--alto': e.id === 'bio-industria', 'company__logo--medio': e.id === 'el-tesoro' }]} src={e.logo.src} width={e.logo.w} height={e.logo.h} alt="" loading="lazy" />
               ) : null}
               <h2 id={`${e.id}-t`} class="t-lg">{e.nombre}</h2>
               <dl class="company__facts">

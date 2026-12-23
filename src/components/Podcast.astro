@@ -16,8 +16,8 @@ const es = lang === 'es';
 <article class="podcast reveal">
   <div class="podcast__media" data-yt={PODCAST.yt} data-yt-title={`${PODCAST.medio}: ${PODCAST.titulo[lang]}`}>
     <a class="play-cover" href={PODCAST.url} rel="noopener" target="_blank" data-yt-play>
-      <Picture name="jorge-reunion-ancha" alt="" sizes="(min-width: 1000px) 740px, 100vw" />
-      <span class="play-btn"><Icon name="play" size={26} /></span>
+      <Picture name="podcast-visionariox" alt="" sizes="(min-width: 1000px) 740px, 100vw" />
+      <span class="play-btn play-btn--bajo"><Icon name="play" size={26} /></span>
       <span class="play-tag">{es ? 'Pódcast' : 'Podcast'} · {PODCAST.duracion}</span>
       <span class="visually-hidden">{es ? 'Reproducir el episodio' : 'Play the episode'}: {PODCAST.titulo[lang]}</span>
     </a>

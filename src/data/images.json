@@ -19,15 +19,35 @@
     ],
     "v": "6e15391d"
   },
-  "jorge-reunion-ancha": {
-    "width": 2268,
-    "height": 1275,
+  "podcast-visionariox": {
+    "width": 3024,
+    "height": 1701,
     "widths": [
       480,
       800,
       1280
     ],
-    "v": "6e15391d"
+    "v": "16c01c5b"
+  },
+  "orden-congreso": {
+    "width": 1123,
+    "height": 748,
+    "widths": [
+      480,
+      800,
+      1123
+    ],
+    "v": "9d475837"
+  },
+  "tesoro-chef": {
+    "width": 1280,
+    "height": 895,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "c6d420c6"
   },
   "jorge-fruto": {
     "width": 960,

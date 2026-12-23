@@ -226,6 +226,20 @@ export const EMPRESAS: Empresa[] = [
     foto: 'bio-envasado',
   },
   {
+    id: 'el-tesoro',
+    nombre: 'Aceite El Tesoro',
+    logo: { src: '/brand/logo-tesoro.png', w: 668, h: 193 },
+    relacion: { es: 'Marca del grupo', en: 'Group brand' },
+    sector: { es: 'Marca de consumo', en: 'Consumer brand' },
+    geografia: { es: 'Colombia', en: 'Colombia' },
+    descripcion: {
+      es: 'Marca colombiana de aceites, margarinas y grasas vegetales de Morano Gruppo, para el hogar, la gastronomía y la industria alimentaria. Su aceite vegetal extra fino, 100 % palma, lo envasa Bio Industria en botellas y en bidones de 20 litros. Es la marca con la que la producción del grupo llega a la cocina del consumidor.',
+      en: 'Morano Gruppo’s Colombian brand of vegetable oils, margarines and fats for homes, food service and the food industry. Its extra-fine vegetable oil, 100% palm, is packed by Bio Industria in bottles and 20-liter jerry cans. It is the brand that takes the group’s production into consumers’ kitchens.',
+    },
+    web: { texto: 'aceiteeltesoro.com', url: 'https://aceiteeltesoro.com/' },
+    foto: 'tesoro-chef',
+  },
+  {
     id: 'ci-motrade',
     nombre: 'C.I. Motrade S.A.S.',
     logo: { src: '/brand/logo-motrade.png', w: 613, h: 77 },

@@ -15,6 +15,8 @@ Lo que el brief marca «a verificar» **no está publicado**. Cuando se confirme
 - [ ] **Año en que asumió el liderazgo**: el brief y la web dicen **2009**; en la descripción del pódcast de Visionariox dice **2008**. Confirmar cuál es.
 - [ ] **Subtítulos de los dos videos** (`public/video/*.vtt`): salieron de una transcripción automática. Leerlos una vez y corregir si alguna palabra no coincide.
 
+- [ ] **El Tesoro**: la ficha usa los textos de aceiteeltesoro.com y la foto del bidón Chef de 20 litros. Confirmar que la geografía («Colombia») es la que quieren mostrar.
+
 ## Material que falta
 
 - [x] **Retrato ejecutivo reciente**: recibido el 22-dic-2026 (Milán, planta, reunión, cosecha y ferias).

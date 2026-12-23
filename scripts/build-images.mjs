@@ -30,7 +30,9 @@ const PHOTOS = {
   // Jorge Camilo Gnecco, 22-dic-2026. Recorte: [izquierda, arriba, ancho, alto] en fracciones
   'jorge-milan': [N26 + 'milan.jpeg', 'retrato', [0.2, 0.3225, 0.513, 0.327]], // Making Cosmetics / in-Vitality, Milán
   'jorge-reunion': [N26 + 'reunion.jpeg', 'retrato', [0.278, 0.2375, 0.711, 0.5]],
-  'jorge-reunion-ancha': [N26 + 'reunion.jpeg', 'foto', [0, 0.3, 1, 0.3164]], // 16:9
+  'podcast-visionariox': [N26 + 'podcast.jpeg', 'foto', [0, 0.07, 1, 0.4219]], // 16:9, portada del pódcast
+  'orden-congreso': [N26 + 'medalla.jpeg', 'foto', [0, 0.03, 1, 0.6691]], // 3:2, con la condecoración
+  'tesoro-chef': [N26 + 'el-tesoro-chef.webp', 'foto'], // etiqueta actual de El Tesoro
   'jorge-fruto': [N26 + 'fruto.jpeg', 'retrato'],
   'jorge-planta': [N26 + 'planta.jpeg', 'retrato'],
   'jorge-cosecha': [N26 + 'cosecha.jpeg', 'retrato'],

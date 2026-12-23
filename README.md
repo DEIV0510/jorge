@@ -26,6 +26,7 @@ Lo que el brief marca «a verificar» está en `docs/PENDIENTES.md` y **no** se 
 ```
 npm install
 npm run logo     # logo en vector
+npm run medios   # logos de los medios de la portada → public/brand/medios
 npm run images   # fotos → public/img (AVIF/WebP/JPG) y src/data/images.json
 npm run dev      # http://localhost:4321
 npm run check    # tipos

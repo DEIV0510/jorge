@@ -29,7 +29,7 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
 <Base lang={lang} title={META.inicio.title[lang]} description={META.inicio.description[lang]} alternas={RUTAS.inicio} ogType="profile">
   <!-- Portada: retrato a sangre a la derecha, nombre y cifras sobre azul noche -->
   <section class="hero" aria-labelledby="hero-nombre">
-    <Picture name="jorge-milan" alt={es ? 'Jorge Camilo Gnecco Espinosa en la feria Making Cosmetics, Milán, 2026' : 'Jorge Camilo Gnecco Espinosa at the Making Cosmetics trade fair, Milan, 2026'} sizes="(min-width: 960px) 46vw, 100vw" class="hero__photo" priority />
+    <Picture name="jorge-cosecha" alt={es ? 'Jorge Camilo Gnecco Espinosa con la gorra de Morano Oleo, delante de los racimos de palma' : 'Jorge Camilo Gnecco Espinosa wearing a Morano Oleo cap in front of oil palm bunches'} sizes="(min-width: 960px) 46vw, 100vw" class="hero__photo" priority />
     <div class="wrap hero__inner">
       <div class="hero__text">
         <p class="hero__kicker load-in" data-step="1">{HERO.subtitulo[lang][1]}</p>
@@ -113,11 +113,11 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
       <ul class="co-rail" role="list">
         {
           empresas.map((e, i) => (
-            <li class="reveal" data-delay={(i % 3) * 90}>
+            <li class="reveal" data-delay={(i < 3 ? i : i - 3) * 90}>
               <a class="co-card" href={`${ruta(lang, 'empresas')}#${e.id}`}>
                 <Picture name={e.foto as keyof typeof images} alt="" sizes="(min-width: 960px) 380px, 78vw" class="co-card__img img-reveal" />
                 <span class="co-card__logo">
-                  <img src={e.logo!.src} width={e.logo!.w} height={e.logo!.h} alt="" loading="lazy" />
+                  <img class={e.logo!.w / e.logo!.h < 2 ? 'es-alto' : e.logo!.w / e.logo!.h < 4 ? 'es-medio' : undefined} src={e.logo!.src} width={e.logo!.w} height={e.logo!.h} alt="" loading="lazy" />
                 </span>
                 <span class="co-card__name">{e.nombre}</span>
                 <span class="co-card__sector">{e.sector[lang]}</span>
@@ -218,7 +218,7 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
       <div class="outlets reveal">
         <p class="label">{es ? 'Ha sido entrevistado o citado por' : 'Interviewed or quoted by'}</p>
         <ul class="outlets__list" role="list">
-          {MEDIOS.map((m) => <li>{m}</li>)}
+          {MEDIOS.map((m) => <li>{m.logo ? <img src={m.logo} width="168" height="64" alt={m.nombre} loading="lazy" decoding="async" /> : m.nombre}</li>)}
         </ul>
       </div>
     </div>
@@ -226,7 +226,7 @@ const enlace = (url: string) => ({ href: url, rel: 'noopener', target: '_blank' 
 
   <!-- Filosofía -->
   <section class="quote" aria-labelledby="quote-titulo">
-    <Picture name="jorge-fruto" alt={es ? 'Jorge Camilo Gnecco Espinosa con un fruto de palma de aceite' : 'Jorge Camilo Gnecco Espinosa holding an oil palm fruit'} sizes="(min-width: 960px) 42vw, 100vw" class="quote__img img-reveal" />
+    <Picture name="jorge-planta" alt={es ? 'Jorge Camilo Gnecco Espinosa en la planta de Morano' : 'Jorge Camilo Gnecco Espinosa at the Morano plant'} sizes="(min-width: 960px) 42vw, 100vw" class="quote__img img-reveal" />
     <div class="quote__body">
       <p class="quote__mark reveal" aria-hidden="true">“</p>
       <h2 id="quote-titulo" class="quote__title reveal">{FILOSOFIA.titulo[lang]}</h2>

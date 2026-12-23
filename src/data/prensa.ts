@@ -246,7 +246,7 @@ export const PRENSA: Publicacion[] = [
     resumen: PODCAST.resumen,
     temas: ['liderazgo', 'internacional'],
     url: PODCAST.url,
-    foto: 'jorge-reunion-ancha',
+    foto: 'podcast-visionariox',
     formato: 'podcast', // en la página de Prensa va con reproductor (Podcast.astro)
     plataforma: 'YouTube',
     duracion: PODCAST.duracion,
@@ -263,7 +263,7 @@ export const PRENSA: Publicacion[] = [
     },
     temas: ['reconocimientos'],
     url: 'https://www.opinioncaribe.com/2017/08/12/senado-condecoro-al-empresario-samario-jorge-camilo-gnecco/',
-    foto: 'jorge-reunion',
+    foto: 'orden-congreso',
   },
   {
     id: 'opinion-caribe-rompiendo-esquemas',
@@ -282,4 +282,23 @@ export const PRENSA: Publicacion[] = [
 ];
 
 /** Medios en los que ha aparecido (para la franja de la portada), sin repetir. */
-export const MEDIOS = [...new Set(PRENSA.map((p) => p.medio))];
+const LOGOS: Record<string, string> = {
+  'Valora Analitik': 'valora.webp',
+  'Caracol Radio': 'caracol.svg',
+  'Business Outstanders': 'business.webp',
+  'La República': 'larepublica.webp',
+  Agronegocios: 'agronegocios.svg',
+  TvAgro: 'tvagro.webp',
+  'Claudia Sin Censura': 'claudia.webp',
+  Portafolio: 'portafolio.svg',
+  'El Universal': 'eluniversal.svg',
+  'CB Herald': 'cbherald.webp',
+  Semana: 'semana.svg',
+  'Visionariox Pódcast': 'visionariox.webp',
+  'Opinión Caribe': 'opinion.webp',
+};
+/** Logos hechos con `npm run medios`. Un medio nuevo sin logo se muestra con su nombre. */
+export const MEDIOS = [...new Set(PRENSA.map((p) => p.medio))].map((nombre) => ({
+  nombre,
+  logo: LOGOS[nombre] ? `/brand/medios/${LOGOS[nombre]}` : null,
+}));

@@ -14,7 +14,8 @@
     "check": "astro check",
     "images": "node scripts/build-images.mjs",
     "wp": "astro build && node scripts/wordpress/build-plugin.mjs",
-    "logo": "node scripts/build-logo.mjs"
+    "logo": "node scripts/build-logo.mjs",
+    "medios": "node scripts/build-medios.mjs"
   },
   "dependencies": {
     "astro": "^7.4.5"
