@@ -14,3 +14,9 @@ dist-wp/
 # Material del cliente (los originales están en MATERIAL-CLIENTES)
 nuevasfotos/
 *.zip
+/*.jpeg
+/*.jpg
+/*.png
+/*.mp4
+/*.ogg
+/WhatsApp*
