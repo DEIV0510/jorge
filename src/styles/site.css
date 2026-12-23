@@ -186,7 +186,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 52%; /* la gorra (con el nombre de la empresa) siempre completa */
+  object-position: 50% 22%; /* la gorra (con el nombre de la empresa) y el fruto, siempre completos */
   filter: saturate(0.88);
   animation: settle 1.8s var(--ease) both;
 }
@@ -195,7 +195,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--noche) 0%, rgba(14, 23, 38, 0.6) 20%, rgba(14, 23, 38, 0) 52%),
+    linear-gradient(90deg, var(--noche) 0%, rgba(14, 23, 38, 0.5) 12%, rgba(14, 23, 38, 0) 30%),
     linear-gradient(0deg, rgba(14, 23, 38, 0.96) 0%, rgba(14, 23, 38, 0.72) 18%, rgba(14, 23, 38, 0) 40%);
 }
 .hero__inner {
@@ -342,7 +342,7 @@
     max-height: 600px;
   }
   .hero__photo img {
-    object-position: 50% 45%;
+    object-position: 42% 12%;
   }
   .hero__photo::after {
     background: linear-gradient(0deg, var(--noche) 0%, rgba(14, 23, 38, 0.75) 16%, rgba(14, 23, 38, 0) 42%);
@@ -372,7 +372,7 @@
     max-height: none;
   }
   .hero__photo img {
-    object-position: 50% 70%;
+    object-position: 50% 14%;
   }
 }
 @media (max-width: 520px) {
@@ -1574,21 +1574,21 @@
 .page-head--jorge-planta .page-head__img img {
   object-position: 50% 62%;
 }
-.page-head--jorge-fruto .page-head__img img {
-  object-position: 50% 30%;
+.page-head--jorge-cosecha .page-head__img img {
+  object-position: 50% 66%;
 }
 .page-head--feria-expojabon .page-head__img img {
   object-position: 50% 74%;
 }
 @media (max-width: 959px) {
   .page-head--jorge-planta .page-head__img,
-  .page-head--jorge-fruto .page-head__img,
+  .page-head--jorge-cosecha .page-head__img,
   .page-head--feria-expojabon .page-head__img {
     height: clamp(330px, 86vw, 520px);
     margin-top: 28px;
   }
   .page-head--jorge-planta .page-head__img img,
-  .page-head--jorge-fruto .page-head__img img,
+  .page-head--jorge-cosecha .page-head__img img,
   .page-head--feria-expojabon .page-head__img img {
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 22%);

@@ -32,7 +32,7 @@ const caja = (ratio, extra = 1) => {
 const n = (v) => +v.toFixed(2);
 
 /* Vectores: se recorta al dibujo real y se pinta todo con la misma tinta. */
-const VECTOR = { agronegocios: 1, caracol: 1.15, eluniversal: 1, portafolio: 0.9, semana: 0.9 };
+const VECTOR = { agronegocios: 1, caracol: 1.15, eluniversal: 1, portafolio: 0.9, semana: 0.9, forbes: 0.9 };
 for (const [id, extra] of Object.entries(VECTOR)) {
   const svg = readFileSync(join(SRC, `${id}.svg`), 'utf8');
   const vb = svg.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);

@@ -296,9 +296,12 @@ const LOGOS: Record<string, string> = {
   Semana: 'semana.svg',
   'Visionariox Pódcast': 'visionariox.webp',
   'Opinión Caribe': 'opinion.webp',
+  'Forbes Colombia': 'forbes.svg',
 };
+/** Medios con notas en papel, sin enlace en la lista de prensa (los indicó el cliente el 23-dic-2026). */
+const SOLO_IMPRESO = ['Forbes Colombia'];
 /** Logos hechos con `npm run medios`. Un medio nuevo sin logo se muestra con su nombre. */
-export const MEDIOS = [...new Set(PRENSA.map((p) => p.medio))].map((nombre) => ({
+export const MEDIOS = [...new Set([...PRENSA.map((p) => p.medio), ...SOLO_IMPRESO])].map((nombre) => ({
   nombre,
   logo: LOGOS[nombre] ? `/brand/medios/${LOGOS[nombre]}` : null,
 }));
