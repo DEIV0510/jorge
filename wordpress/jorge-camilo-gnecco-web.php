@@ -42,8 +42,59 @@ add_action( 'admin_post_jcg_upload_img', 'jcg_handle_img_upload' );
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'jcg_action_links' );
 add_action( 'add_option_' . JCG_OPTION, 'jcg_purge_cache' );
 add_action( 'update_option_' . JCG_OPTION, 'jcg_purge_cache' );
+add_action( 'admin_init', 'jcg_protect_uploads' );
+add_action( 'plugins_loaded', 'jcg_block_xmlrpc', 0 );
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter( 'rest_endpoints', 'jcg_hide_users_endpoint' );
+remove_action( 'wp_head', 'wp_generator' );
+add_filter( 'the_generator', '__return_empty_string' );
 register_activation_hook( __FILE__, 'jcg_purge_cache' );
 register_deactivation_hook( __FILE__, 'jcg_purge_cache' );
+
+/*
+ * ───────── Protección de WordPress ─────────
+ * Medidas generales; valen también en vista previa.
+ */
+
+// Sin editor de archivos en el panel: una cuenta robada no puede escribir código.
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+	define( 'DISALLOW_FILE_EDIT', true );
+}
+
+/** XML-RPC no se usa y sirve para probar contraseñas en masa. */
+function jcg_block_xmlrpc() {
+	if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+		status_header( 403 );
+		exit;
+	}
+}
+
+/** Los nombres de usuario no se publican a quien no ha entrado. */
+function jcg_hide_users_endpoint( $endpoints ) {
+	if ( is_user_logged_in() ) {
+		return $endpoints;
+	}
+	foreach ( array_keys( $endpoints ) as $route ) {
+		if ( 0 === strpos( $route, '/wp/v2/users' ) ) {
+			unset( $endpoints[ $route ] );
+		}
+	}
+	return $endpoints;
+}
+
+/** wp-content/uploads solo guarda archivos: nada de PHP ejecutable. Respeta un .htaccess ajeno. */
+function jcg_protect_uploads() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$up   = wp_upload_dir( null, false );
+	$file = trailingslashit( $up['basedir'] ) . '.htaccess';
+	if ( ! empty( $up['error'] ) || ! is_dir( $up['basedir'] ) || file_exists( $file ) ) {
+		return;
+	}
+	$rules = "# Jorge Camilo Gnecco — Web: sin PHP ni listados en uploads\nOptions -Indexes\n<FilesMatch \"\\.(?i:php[0-9]?|phtml|phar|phps)$\">\n\tRequire all denied\n</FilesMatch>\n";
+	@file_put_contents( $file, $rules ); // phpcs:ignore
+}
 
 function jcg_is_live() {
 	return (bool) get_option( JCG_OPTION, false );
