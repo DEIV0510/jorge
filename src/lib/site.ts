@@ -11,7 +11,7 @@ export const SITE = {
   cargo: { es: 'Presidente Ejecutivo de Morano Gruppo', en: 'Executive President of Morano Gruppo' } as Txt,
   // Redes que enlazaba la web anterior.
   linkedin: 'https://www.linkedin.com/in/jorgecamilognecco/',
-  x: 'https://x.com/jorgegneccoce',
+  x: 'https://x.com/jorgecamilog', // el que dio el cliente el 24-dic-2026
   gruppo: 'https://moranogruppo.com/',
   gruppoEmail: 'info@moranogruppo.com',
   og: '/img/og-jorge.jpg',
