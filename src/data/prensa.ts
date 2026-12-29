@@ -33,6 +33,21 @@ export type Publicacion = {
 
 export const PRENSA: Publicacion[] = [
   {
+    // Forbes también da ventas y facturación: no se repiten aquí (lo pide el brief).
+    id: 'forbes-colombia-que-exporta',
+    medio: 'Forbes Colombia',
+    fecha: '2026-12-25',
+    titulo: 'La Colombia que exporta: 100 empresas concentran siete de cada diez dólares',
+    idioma: 'es',
+    resumen: {
+      es: 'Forbes Colombia analiza quiénes sostienen las exportaciones del país y pone la transformación de Morano Gruppo entre los ejemplos de empresas que se abren espacio en el exterior, con la mirada en Europa, África, la India y el combustible sostenible de aviación.',
+      en: 'Forbes Colombia looks at who drives the country’s exports and presents the transformation of Morano Gruppo as one example of companies making their way abroad, with an eye on Europe, Africa, India and sustainable aviation fuel.',
+    },
+    temas: ['internacional', 'agroindustria'],
+    url: 'https://forbes.co/2026/12/25/negocios/la-colombia-que-exporta-100-empresas-concentran-siete-de-cada-diez-dolares/',
+    foto: 'puerto',
+  },
+  {
     id: 'valora-sector-palmero-saf',
     medio: 'Valora Analitik',
     fecha: '2026-12-09',
@@ -136,7 +151,7 @@ export const PRENSA: Publicacion[] = [
     },
     temas: ['internacional'],
     url: 'https://www.agronegocios.co/agricultura/morano-gruppo-empezara-a-exportar-palma-a-la-india-y-explora-entrada-en-el-mercado-africano-4531926',
-    foto: 'puerto',
+    foto: 'jorge-milan',
   },
   {
     id: 'claudia-sin-censura-saf',
@@ -298,10 +313,8 @@ const LOGOS: Record<string, string> = {
   'Opinión Caribe': 'opinion.webp',
   'Forbes Colombia': 'forbes.svg',
 };
-/** Medios con notas en papel, sin enlace en la lista de prensa (los indicó el cliente el 23-dic-2026). */
-const SOLO_IMPRESO = ['Forbes Colombia'];
 /** Logos hechos con `npm run medios`. Un medio nuevo sin logo se muestra con su nombre. */
-export const MEDIOS = [...new Set([...PRENSA.map((p) => p.medio), ...SOLO_IMPRESO])].map((nombre) => ({
+export const MEDIOS = [...new Set(PRENSA.map((p) => p.medio))].map((nombre) => ({
   nombre,
   logo: LOGOS[nombre] ? `/brand/medios/${LOGOS[nombre]}` : null,
 }));
